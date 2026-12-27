@@ -60,6 +60,7 @@ export default function SetSection() {
 
           <Box
             sx={{
+              position: 'relative',
               bgcolor: COLORS.mint,
               display: { xs: 'contents', md: 'flex' },
               flexDirection: 'column',
@@ -71,7 +72,18 @@ export default function SetSection() {
               component="h2"
               sx={{ order: { xs: 1, md: 0 }, textAlign: { xs: 'center', md: 'left' }, fontSize: { xs: 20, md: 26, lg: 27, xl: 34 }, fontWeight: 500, color: COLORS.greenDeep, lineHeight: 'normal' }}
             >
-              <Link href={pageUrl('detail/')} underline="hover" color="inherit">
+              <Link
+                href={pageUrl('detail/')}
+                underline="hover"
+                color="inherit"
+                sx={{
+                  // 정보 박스 어디를 눌러도 이동하도록 링크의 클릭 영역을 박스 전체로 확장
+                  // (모바일은 박스가 display: contents라 제외 — 이미지와 구매 버튼으로 이동)
+                  '&::after': { content: '""', display: { xs: 'none', md: 'block' }, position: 'absolute', inset: 0 },
+                  '&:focus-visible': { outline: 'none' },
+                  '&:focus-visible::after': { outline: `2px solid ${COLORS.green}`, outlineOffset: -2 },
+                }}
+              >
                 {SET_PRODUCT.name}
               </Link>
             </Typography>

@@ -36,7 +36,7 @@ export default function DetailPage() {
               <TransparencySection />
             </>
           ) : (
-            <Typography sx={{ py: { xs: '100px', md: '160px' }, textAlign: 'center', fontSize: { xs: 14, md: 18 }, color: COLORS.body }}>
+            <Typography sx={{ py: { xs: '100px', md: '160px', lg: '112px', xl: '160px' }, textAlign: 'center', fontSize: { xs: 14, md: 18, lg: 16, xl: 18 }, color: COLORS.body }}>
               {TABS.find((item) => item.key === tab).label}는 준비 중입니다.
             </Typography>
           )}

@@ -6,7 +6,7 @@ import { TABS } from '../../data/detail.js';
 // 상세정보 / 구매후기 / 상품문의 탭
 export default function DetailTabs({ value, onChange }) {
   return (
-    <Container sx={{ mt: { xs: '79px', md: '100px', lg: '158px' } }}>
+    <Container sx={{ mt: { xs: '79px', md: '100px', lg: '111px', xl: '158px' } }}>
       <Tabs
         value={value}
         onChange={(_, next) => onChange(next)}
@@ -22,7 +22,7 @@ export default function DetailTabs({ value, onChange }) {
             display: 'flex',
             justifyContent: 'center',
             // 모바일은 탭(1/3 폭)보다 짧은 80px 밑줄
-            '&::after': { content: '""', width: '100%', maxWidth: { xs: 80, md: 183 }, bgcolor: '#303F0F' },
+            '&::after': { content: '""', width: '100%', maxWidth: { xs: 80, md: 183, lg: 146, xl: 183 }, bgcolor: '#303F0F' },
           },
         }}
       >
@@ -34,10 +34,10 @@ export default function DetailTabs({ value, onChange }) {
             id={`tab-${tab.key}`}
             aria-controls="detail-panel"
             sx={{
-              flex: { xs: 1, md: '0 0 194px' },
+              flex: { xs: 1, md: '0 0 194px', lg: '0 0 155px', xl: '0 0 194px' },
               minHeight: 0,
-              p: '12px 0',
-              fontSize: { xs: 14, md: 20 },
+              p: { xs: '12px 0', lg: '10px 0', xl: '12px 0' },
+              fontSize: { xs: 14, md: 20, lg: 16, xl: 20 },
               fontWeight: 400,
               lineHeight: 'normal',
               color: COLORS.ink333,

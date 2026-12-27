@@ -34,19 +34,19 @@ export default function ProductCard({ product }) {
         liked={liked}
         onToggle={() => setLiked((v) => !v)}
         label={product.nameKo}
-        size={{ xs: 22.28, md: 34 }}
-        sx={{ top: { xs: 15, md: 23 }, right: { xs: 10, md: 21 } }}
+        size={{ xs: 22.28, md: 34, lg: 27, xl: 34 }}
+        sx={{ top: { xs: 15, md: 23, lg: 18, xl: 23 }, right: { xs: 10, md: 21, lg: 17, xl: 21 } }}
       />
 
-      <Box sx={{ px: { xs: '12px', md: '18px' }, pt: { xs: '12px', md: '18px' }, pb: { xs: '6px', md: '15px' }, lineHeight: 'normal' }}>
-        <Typography component="h3" sx={{ fontSize: { xs: 14, md: 16, lg: 18 }, fontWeight: 500, color: COLORS.text, lineHeight: 'normal' }}>
+      <Box sx={{ px: { xs: '12px', md: '18px', lg: '14px', xl: '18px' }, pt: { xs: '12px', md: '18px', lg: '14px', xl: '18px' }, pb: { xs: '6px', md: '15px', lg: '12px', xl: '15px' }, lineHeight: 'normal' }}>
+        <Typography component="h3" sx={{ fontSize: { xs: 14, md: 16, xl: 18 }, fontWeight: 500, color: COLORS.text, lineHeight: 'normal' }}>
           {product.name}
         </Typography>
-        <Box sx={{ mt: { xs: '1px', md: '5px' }, display: 'flex', gap: { xs: '8px', md: '10px' }, fontSize: { xs: 12, md: 14 }, color: product.volumeColor ?? COLORS.textSub }}>
+        <Box sx={{ mt: { xs: '1px', md: '5px', lg: '4px', xl: '5px' }, display: 'flex', gap: { xs: '8px', md: '10px', lg: '8px', xl: '10px' }, fontSize: { xs: 12, md: 14, lg: 12, xl: 14 }, color: product.volumeColor ?? COLORS.textSub }}>
           <span>{product.nameKo}</span>
           <span>{product.volume}</span>
         </Box>
-        <Typography sx={{ mt: { xs: '-1px', md: '4px' }, textAlign: 'right', fontSize: { xs: 16, md: 18, lg: 20 }, fontWeight: 500, color: COLORS.red, lineHeight: 'normal' }}>
+        <Typography sx={{ mt: { xs: '-1px', md: '4px', lg: '3px', xl: '4px' }, textAlign: 'right', fontSize: { xs: 16, md: 18, lg: 16, xl: 20 }, fontWeight: 500, color: COLORS.red, lineHeight: 'normal' }}>
           {won(product.price)}
         </Typography>
       </Box>

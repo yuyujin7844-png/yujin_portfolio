@@ -24,7 +24,7 @@ const visuallyHidden = {
 export default function SetSection() {
   return (
     <Box component="section" id="set" sx={{
-        pt: { xs: '158px', md: '160px', lg: '267px' },
+        pt: { xs: '158px', md: '160px', lg: '187px', xl: '267px' },
         pb: { xs: '74px', md: 0 },
         bgcolor: { xs: COLORS.mint, md: 'transparent' },
         overflow: 'hidden',
@@ -63,22 +63,22 @@ export default function SetSection() {
               bgcolor: COLORS.mint,
               display: { xs: 'contents', md: 'flex' },
               flexDirection: 'column',
-              p: { md: '44px 24px 32px', lg: '88px 52px 48px 44px' },
+              p: { md: '44px 24px 32px', lg: '60px 38px 36px 35px', xl: '88px 52px 48px 44px' },
               lineHeight: 'normal',
             }}
           >
             <Typography
               component="h2"
-              sx={{ order: { xs: 1, md: 0 }, textAlign: { xs: 'center', md: 'left' }, fontSize: { xs: 20, md: 26, lg: 34 }, fontWeight: 500, color: COLORS.greenDeep, lineHeight: 'normal' }}
+              sx={{ order: { xs: 1, md: 0 }, textAlign: { xs: 'center', md: 'left' }, fontSize: { xs: 20, md: 26, lg: 27, xl: 34 }, fontWeight: 500, color: COLORS.greenDeep, lineHeight: 'normal' }}
             >
               <Link href={pageUrl('detail/')} underline="hover" color="inherit">
                 {SET_PRODUCT.name}
               </Link>
             </Typography>
-            <Typography sx={{ order: { xs: 3, md: 0 }, mt: { xs: '14px', md: '24px', lg: '42px' }, fontSize: { xs: 18, lg: 21 }, color: COLORS.text, lineHeight: 'normal' }}>
+            <Typography sx={{ order: { xs: 3, md: 0 }, mt: { xs: '14px', md: '24px', lg: '30px', xl: '42px' }, fontSize: { xs: 18, lg: 17, xl: 21 }, color: COLORS.text, lineHeight: 'normal' }}>
               {SET_PRODUCT.line}
             </Typography>
-            <Typography sx={{ order: { xs: 4, md: 0 }, mt: { xs: '6px', md: '13px' }, fontSize: { xs: 12, md: 16 }, color: COLORS.body, lineHeight: 'normal' }}>
+            <Typography sx={{ order: { xs: 4, md: 0 }, mt: { xs: '6px', md: '13px', lg: '10px', xl: '13px' }, fontSize: { xs: 12, md: 16 }, color: COLORS.body, lineHeight: 'normal' }}>
               {SET_PRODUCT.desc}
             </Typography>
 
@@ -90,12 +90,12 @@ export default function SetSection() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'flex-end',
-                gap: { xs: '14px', md: '16px' },
+                gap: { xs: '14px', md: '16px', lg: '13px', xl: '16px' },
               }}
             >
               <Typography
                 component="del"
-                sx={{ fontSize: { xs: 16, md: 18, lg: 24 }, color: COLORS.priceOld, lineHeight: 'normal' }}
+                sx={{ fontSize: { xs: 16, md: 18, lg: 19, xl: 24 }, color: COLORS.priceOld, lineHeight: 'normal' }}
               >
                 <Box component="span" sx={visuallyHidden}>
                   정가
@@ -103,9 +103,9 @@ export default function SetSection() {
                 {won(SET_PRODUCT.originalPrice)}
               </Typography>
               {/* 피그마에서 상하 반전된 화살표 */}
-              <Box component="img" src={asset('ic/arrow.svg')} alt="" width={32} height={7} sx={{ display: { xs: 'none', md: 'block' }, transform: 'scaleY(-1)', mt: '6px' }} />
+              <Box component="img" src={asset('ic/arrow.svg')} alt="" width={32} height={7} sx={{ display: { xs: 'none', md: 'block' }, width: { md: 32, lg: 26, xl: 32 }, height: { md: 7, lg: 5.7, xl: 7 }, transform: 'scaleY(-1)', mt: '6px' }} />
               <Box component="img" src={asset('ic/arrow-mobile.svg')} alt="" width={28} height={6.26074} sx={{ display: { md: 'none' }, transform: 'scaleY(-1)' }} />
-              <Typography sx={{ fontSize: { xs: 20, md: 24, lg: 29 }, fontWeight: 500, color: COLORS.priceSet, lineHeight: 'normal' }}>
+              <Typography sx={{ fontSize: { xs: 20, md: 24, lg: 23, xl: 29 }, fontWeight: 500, color: COLORS.priceSet, lineHeight: 'normal' }}>
                 <Box component="span" sx={visuallyHidden}>
                   할인가
                 </Box>

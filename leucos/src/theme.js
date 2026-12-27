@@ -43,17 +43,19 @@ export const COLORS = {
 
 export const FONT = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
 
-// ── 레이아웃 토큰 — 1920 기준, 좌우 마진 240 / 콘텐츠 1440 ────────
-export const CONTENT_MAX_WIDTH = 1440;
+// ── 레이아웃 토큰 — 웹 1920 기준, 좌우 마진 240 / 콘텐츠 1440, 노트북(lg)은 약 80%로 콘텐츠 1160 ──
+export const CONTENT_MAX_WIDTH = { xs: 1440, lg: 1160, xl: 1440 };
 export const PAGE_PX = { xs: '20px', md: '40px' };
-export const HEADER_HEIGHT = { xs: 69, md: 90 };
+export const HEADER_HEIGHT = { xs: 69, md: 90, lg: 72, xl: 90 };
 
-// 세트 구매 페이지 섹션 타이틀 크기 (웹 54 / 모바일 20)
-export const SECTION_TITLE_SIZE = { xs: 20, md: 'clamp(34px, 3.55vw, 54px)' };
+// 세트 구매 페이지 섹션 타이틀 크기 (웹 54 / 노트북 43 / 모바일 20)
+export const SECTION_TITLE_SIZE = { xs: 20, md: 'clamp(34px, 3.55vw, 54px)', lg: 43, xl: 'clamp(34px, 3.55vw, 54px)' };
 
 // ── 브레이크포인트 ─────────────────────────────────────────────
-// xs(0~768): 모바일 시안(360 기준) / md(769~1199): 태블릿 / lg(1200~): 웹 시안(1920 기준)
-const BREAKPOINTS = { xs: 0, sm: 600, md: 769, lg: 1200, xl: 1536 };
+// xs(0~768): 모바일 시안(360 기준) / md(769~1024): 태블릿 / lg(1025~1600): 노트북 / xl(1601~): 웹 시안(1920 기준)
+// 노트북 크기 규칙: 웹의 약 80%, 섹션 사이 여백은 약 70%, 본문 16px·작은 글자 12px 이상
+// ※ lg만 쓰면 웹(xl)까지 이어지므로, 노트북 전용 값에는 반드시 xl 값을 함께 적는다
+const BREAKPOINTS = { xs: 0, sm: 600, md: 769, lg: 1025, xl: 1601 };
 
 const theme = createTheme({
   breakpoints: { values: BREAKPOINTS },
@@ -83,6 +85,9 @@ const theme = createTheme({
         '[id]': { scrollMarginTop: HEADER_HEIGHT.md },
         [`@media (max-width: ${BREAKPOINTS.md - 0.05}px)`]: {
           '[id]': { scrollMarginTop: HEADER_HEIGHT.xs },
+        },
+        [`@media (min-width: ${BREAKPOINTS.lg}px) and (max-width: ${BREAKPOINTS.xl - 0.05}px)`]: {
+          '[id]': { scrollMarginTop: HEADER_HEIGHT.lg },
         },
       },
     },

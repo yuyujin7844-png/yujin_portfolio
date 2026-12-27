@@ -21,13 +21,13 @@ const cropSx = ({ crop, cropMobile }) => {
 // TRANSPARENCY — 성분 3가지. 모바일은 화면 폭을 꽉 채운 3열
 export default function TransparencySection() {
   return (
-    <Box component="section" sx={{ pt: { xs: '103px', md: '140px', lg: '189px' } }}>
+    <Box component="section" sx={{ pt: { xs: '103px', md: '140px', lg: '132px', xl: '189px' } }}>
       <Container>
         <Box sx={{ textAlign: 'center' }}>
           <Typography component="h2" sx={{ fontSize: SECTION_TITLE_SIZE, fontWeight: 500, color: COLORS.greenDeep, lineHeight: 'normal' }}>
             TRANSPARENCY
           </Typography>
-          <Typography sx={{ mt: { xs: '12px', md: '18px', lg: '28px' }, fontSize: { xs: 14, md: 18, lg: 24 }, color: COLORS.gray4f, lineHeight: 'normal' }}>
+          <Typography sx={{ mt: { xs: '12px', md: '18px', lg: '22px', xl: '28px' }, fontSize: { xs: 14, md: 18, lg: 19, xl: 24 }, color: COLORS.gray4f, lineHeight: 'normal' }}>
             피부가 온전히 쉴 수 있도록, LEUCOS는{' '}
             <Box component="br" sx={{ display: { md: 'none' } }} />
             꼭 필요한 성분만 남겼습니다.
@@ -36,13 +36,13 @@ export default function TransparencySection() {
 
         <Box
           sx={{
-            mt: { xs: '55px', md: '40px', lg: '60px' },
-            pt: { md: '40px', lg: '55px' },
+            mt: { xs: '55px', md: '40px', lg: '48px', xl: '60px' },
+            pt: { md: '40px', lg: '44px', xl: '55px' },
             borderTop: { md: '1px solid #CECECE' },
             mx: { xs: '-20px', md: 0 },
             display: 'grid',
             gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-            gap: { xs: '1px', md: '12px', lg: '20px' },
+            gap: { xs: '1px', md: '12px', lg: '16px', xl: '20px' },
           }}
         >
           {INGREDIENTS.map((item) => (
@@ -56,16 +56,16 @@ export default function TransparencySection() {
                   sx={{ position: 'absolute', maxWidth: 'none', objectFit: 'cover', transform: item.flip ? 'scaleX(-1)' : 'none', ...cropSx(item) }}
                 />
               </Box>
-              <Typography component="h3" sx={{ mt: { xs: '8px', md: '20px', lg: '34px' }, fontSize: { xs: 12, md: 20, lg: 24 }, fontWeight: { xs: 500, md: 600 }, color: COLORS.green, lineHeight: 'normal' }}>
+              <Typography component="h3" sx={{ mt: { xs: '8px', md: '20px', lg: '27px', xl: '34px' }, fontSize: { xs: 12, md: 20, lg: 19, xl: 24 }, fontWeight: { xs: 500, md: 600 }, color: COLORS.green, lineHeight: 'normal' }}>
                 {item.name}
               </Typography>
               <Typography
                 sx={{
-                  mt: { xs: '5px', md: '10px', lg: '27px' },
+                  mt: { xs: '5px', md: '10px', lg: '16px', xl: '27px' },
                   mx: 'auto',
                   px: { xs: '4px', md: 0 },
                   maxWidth: { xs: 230, md: 'none' },
-                  fontSize: { xs: 'clamp(10px, 2.2vw, 14px)', md: 15, lg: 18 },
+                  fontSize: { xs: 'clamp(10px, 2.2vw, 14px)', md: 15, lg: 16, xl: 18 },
                   color: COLORS.caption73,
                   lineHeight: 1.5,
                 }}

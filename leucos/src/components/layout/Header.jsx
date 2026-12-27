@@ -13,7 +13,7 @@ const ICONS = [
   { key: 'cart', label: '장바구니', src: 'ic/ic-shop.svg', w: 23, h: 24 },
 ];
 
-// 상단 고정 헤더 (높이 90, 반투명 배경) 
+// 상단 고정 헤더 (높이 90 / 노트북 72, 반투명 배경)
 // 모바일(~768): 높이 69, 가운데 로고 + 오른쪽 메뉴 버튼. 검색·로그인·장바구니는 메뉴 안으로 이동
 // variant="sub" : 세트 구매 페이지 — 메뉴가 메인 페이지의 각 섹션으로 이동하고, 모바일에 뒤로가기가 생긴다
 export default function Header({ variant = 'main' }) {
@@ -67,14 +67,14 @@ export default function Header({ variant = 'main' }) {
             alt="LEUCOS"
             width={176.156}
             height={29.6905}
-            sx={{ width: { xs: 81, md: 150, lg: 176.156 }, height: 'auto' }}
+            sx={{ width: { xs: 81, md: 150, lg: 141, xl: 176.156 }, height: 'auto' }}
           />
         </Link>
 
         {/* GNB — 피그마: 로고 오른쪽 133px, 간격 34px */}
         <Box
           component="nav"
-          sx={{ display: { xs: 'none', md: 'flex' }, gap: { md: '22px', lg: '34px' }, ml: { md: '40px', lg: '133px' } }}
+          sx={{ display: { xs: 'none', md: 'flex' }, gap: { md: '22px', lg: '27px', xl: '34px' }, ml: { md: '40px', lg: '106px', xl: '133px' } }}
         >
           {NAV_ITEMS.map((item) => (
             <Link
@@ -83,7 +83,7 @@ export default function Header({ variant = 'main' }) {
               underline="none"
               sx={{
                 fontFamily: FONT,
-                fontSize: { md: 16, lg: 18 },
+                fontSize: { md: 16, lg: 15, xl: 18 },
                 color: COLORS.gnb,
                 transition: 'color .2s',
                 '&:hover': { color: COLORS.green },
@@ -94,7 +94,7 @@ export default function Header({ variant = 'main' }) {
           ))}
         </Box>
 
-        <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: { md: '18px', lg: '26px' } }}>
+        <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: { md: '18px', lg: '21px', xl: '26px' } }}>
           {ICONS.map((icon) => (
             <Link
               key={icon.key}
@@ -102,7 +102,7 @@ export default function Header({ variant = 'main' }) {
               aria-label={icon.label}
               sx={{ width: 24, height: 24, display: { xs: 'none', md: 'grid' }, placeItems: 'center' }}
             >
-              <Box component="img" src={asset(icon.src)} alt="" width={icon.w} height={icon.h} />
+              <Box component="img" src={asset(icon.src)} alt="" width={icon.w} height={icon.h} sx={{ width: { xs: icon.w, lg: icon.w * 0.8, xl: icon.w }, height: { xs: icon.h, lg: icon.h * 0.8, xl: icon.h } }} />
             </Link>
           ))}
           <IconButton

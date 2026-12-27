@@ -110,8 +110,8 @@ function StoryCard({ story, active, onActivate }) {
           position: 'absolute',
           left: '50%',
           top: '49.2%',
-          width: 104,
-          height: 104,
+          width: { md: 104, lg: 83, xl: 104 },
+          height: { md: 104, lg: 83, xl: 104 },
           transform: 'translate(-50%, -50%)',
           display: { xs: 'none', md: 'grid' },
           placeItems: 'center',
@@ -121,7 +121,7 @@ function StoryCard({ story, active, onActivate }) {
           transition: 'opacity .35s',
         }}
       >
-        <Typography sx={{ fontSize: 25, color: COLORS.white, lineHeight: 'normal' }}>{story.title}</Typography>
+        <Typography sx={{ fontSize: { md: 25, lg: 20, xl: 25 }, color: COLORS.white, lineHeight: 'normal' }}>{story.title}</Typography>
       </Box>
 
       {/* 활성 상태: 녹색 오버레이 + 문구 (피그마 Gentle 카드) */}
@@ -141,8 +141,8 @@ function StoryCard({ story, active, onActivate }) {
           transition: 'opacity .35s',
         }}
       >
-        <Typography sx={{ fontSize: 28, fontWeight: 500, lineHeight: 'normal' }}>{story.title}</Typography>
-        <Typography sx={{ fontSize: { md: 16, lg: 18 }, lineHeight: 'normal' }}>{story.desc}</Typography>
+        <Typography sx={{ fontSize: { md: 28, lg: 22, xl: 28 }, fontWeight: 500, lineHeight: 'normal' }}>{story.title}</Typography>
+        <Typography sx={{ fontSize: { md: 16, xl: 18 }, lineHeight: 'normal' }}>{story.desc}</Typography>
       </Box>
     </Box>
   );
@@ -153,16 +153,16 @@ export default function StorySection() {
   const [active, setActive] = useState('gentle');
 
   return (
-    <Box component="section" id="story" sx={{ pt: { xs: '98px', md: '160px', lg: '235px' } }}>
+    <Box component="section" id="story" sx={{ pt: { xs: '98px', md: '160px', lg: '165px', xl: '235px' } }}>
       <Container>
         <Box sx={{ textAlign: 'center' }}>
           <Typography
             component="h2"
-            sx={{ fontSize: { xs: 20, md: 38, lg: 46 }, fontWeight: 500, color: COLORS.green, lineHeight: 'normal' }}
+            sx={{ fontSize: { xs: 20, md: 38, lg: 37, xl: 46 }, fontWeight: 500, color: COLORS.green, lineHeight: 'normal' }}
           >
             OUR STORY
           </Typography>
-          <Box sx={{ mt: { xs: '20px', md: '40px', lg: '71px' }, color: COLORS.story, fontSize: { xs: 14, md: 16 }, lineHeight: { xs: 1.5, md: 'normal' }, wordBreak: { xs: 'normal', sm: 'keep-all' } }}>
+          <Box sx={{ mt: { xs: '20px', md: '40px', lg: '57px', xl: '71px' }, color: COLORS.story, fontSize: { xs: 14, md: 16 }, lineHeight: { xs: 1.5, md: 'normal' }, wordBreak: { xs: 'normal', sm: 'keep-all' } }}>
             <Typography sx={{ font: 'inherit', display: { xs: 'inline', md: 'block' }, letterSpacing: { xs: '-0.03em', md: '0.8px' } }}>
               티트리의 학명 Melaleuca는 &apos;검다&apos;와 &apos;희다&apos;라는 뜻의 그리스어에서 왔습니다.{' '}
             </Typography>
@@ -175,11 +175,11 @@ export default function StorySection() {
         {/* 카드: 웹 3열(간격 19) / 모바일은 화면 폭을 꽉 채운 3열(간격 없음) */}
         <Box
           sx={{
-            mt: { xs: '50px', md: '64px', lg: '101px' },
+            mt: { xs: '50px', md: '64px', lg: '81px', xl: '101px' },
             mx: { xs: '-20px', md: 0 },
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: { xs: 0, md: '12px', lg: '19px' },
+            gap: { xs: 0, md: '12px', lg: '15px', xl: '19px' },
           }}
         >
           {STORIES.map((story) => (
@@ -193,7 +193,7 @@ export default function StorySection() {
         </Box>
 
         {/* 하단 그라데이션 라인 + 캡션 */}
-        <Box component="img" src={asset('ic/line47.svg')} alt="" width={1438} height={1} sx={{ display: { xs: 'none', md: 'block' }, mt: '15px', width: '100%' }} />
+        <Box component="img" src={asset('ic/line47.svg')} alt="" width={1438} height={1} sx={{ display: { xs: 'none', md: 'block' }, mt: { md: '15px', lg: '12px', xl: '15px' }, width: '100%' }} />
         <Box
           component="img"
           src={asset('ic/line47-mobile.svg')}
@@ -202,7 +202,7 @@ export default function StorySection() {
           height={0.4}
           sx={{ display: { md: 'none' }, mt: '9px', mx: '-20px', width: 'calc(100% + 40px)', height: '0.4px', maxWidth: 'none' }}
         />
-        <Typography sx={{ mt: { xs: '5px', md: '2px' }, textAlign: 'right', fontSize: { xs: 12, md: 14 }, color: COLORS.caption, lineHeight: 'normal' }}>
+        <Typography sx={{ mt: { xs: '5px', md: '2px' }, textAlign: 'right', fontSize: { xs: 12, md: 14, lg: 12, xl: 14 }, color: COLORS.caption, lineHeight: 'normal' }}>
           Black bark, white heart
         </Typography>
       </Container>

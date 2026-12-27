@@ -17,10 +17,10 @@ export default function SoothingLineSection() {
       component="section"
       id="line"
       sx={{
-        mt: { xs: '100px', md: '160px', lg: '248px' },
+        mt: { xs: '100px', md: '160px', lg: '174px', xl: '248px' },
         bgcolor: COLORS.cream,
-        pt: { xs: '166px', md: '100px', lg: '158px' },
-        pb: { xs: '136px', md: '100px', lg: '96px' },
+        pt: { xs: '166px', md: '100px', lg: '111px', xl: '158px' },
+        pb: { xs: '136px', md: '100px', lg: '67px', xl: '96px' },
       }}
     >
       <Container>
@@ -65,19 +65,19 @@ export default function SoothingLineSection() {
             sx={{
               order: { xs: 1, lg: 0 },
               position: { lg: 'absolute' },
-              top: { lg: 32 },
+              top: { lg: 26, xl: 32 },
               left: { lg: pct(650) },
               textAlign: { xs: 'center', md: 'left' },
               lineHeight: 'normal',
             }}
           >
-            <Typography component="h2" sx={{ fontSize: { xs: 20, md: 38, lg: 46 }, fontWeight: 500, color: COLORS.green, lineHeight: 'normal' }}>
+            <Typography component="h2" sx={{ fontSize: { xs: 20, md: 38, lg: 37, xl: 46 }, fontWeight: 500, color: COLORS.green, lineHeight: 'normal' }}>
               SOOTHING LINE
             </Typography>
-            <Typography sx={{ mt: { xs: '15px', md: '10px', lg: '15px' }, fontSize: { xs: 18, md: 22, lg: 26 }, fontWeight: 500, color: COLORS.sub, lineHeight: 'normal' }}>
+            <Typography sx={{ mt: { xs: '15px', md: '10px', lg: '12px', xl: '15px' }, fontSize: { xs: 18, md: 22, lg: 21, xl: 26 }, fontWeight: 500, color: COLORS.sub, lineHeight: 'normal' }}>
               세 단계로 완성하는 티트리 진정 루틴.
             </Typography>
-            <Typography sx={{ mt: { xs: '36px', md: '16px' }, fontSize: { xs: 12, md: 16 }, color: COLORS.body, letterSpacing: '0.03em', lineHeight: { xs: 1.5, md: '23px' } }}>
+            <Typography sx={{ mt: { xs: '36px', md: '16px', lg: '13px', xl: '16px' }, fontSize: { xs: 12, md: 16 }, color: COLORS.body, letterSpacing: '0.03em', lineHeight: { xs: 1.5, md: '23px' } }}>
               호주 티트리 잎에서 얻은 오일을 중심으로, 피부를
               <br />
               진정시키는 데 필요한 성분만 담았습니다.
@@ -89,14 +89,14 @@ export default function SoothingLineSection() {
             sx={{
               order: 3,
               position: { lg: 'absolute' },
-              top: { lg: 237 },
+              top: { lg: 191, xl: 237 },
               left: { lg: pct(394) },
               width: { lg: pct(1047) },
               display: 'grid',
               gridTemplateColumns: { xs: 'repeat(3, 220.8px)', md: 'repeat(3, 1fr)' },
               // 모바일: 화면 끝까지 스크롤되고, 카드 3장이 다 들어가는 폭에서는 가운데 정렬
               justifyContent: { xs: 'safe center', md: 'normal' },
-              gap: { xs: '10px', md: '12px', lg: '18px' },
+              gap: { xs: '10px', md: '12px', lg: '14px', xl: '18px' },
               mx: { xs: '-20px', md: 0 },
               px: { xs: '20px', md: 0 },
               scrollPaddingInline: '20px',

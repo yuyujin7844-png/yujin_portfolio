@@ -65,9 +65,9 @@ export default function Gallery() {
           sx={{
             position: 'absolute',
             top: '50%',
-            [arrow.key]: { xs: 12, lg: 24 },
-            width: { xs: 36, lg: 58 },
-            height: { xs: 36, lg: 58 },
+            [arrow.key]: { xs: 12, lg: 19, xl: 24 },
+            width: { xs: 36, lg: 46, xl: 58 },
+            height: { xs: 36, lg: 46, xl: 58 },
             borderRadius: '50%',
             transform: `translateY(-50%)${arrow.flip ? ' scaleX(-1)' : ''}`,
             opacity: 0,

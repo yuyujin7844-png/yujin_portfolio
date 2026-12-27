@@ -10,7 +10,8 @@ import ContactCareerSection from '../sections/main/ContactCareerSection'
 
 function MainPage() {
   return (
-    <>
+    // laptop-scaled: 노트북 구간(1025~1600px) 축소 스타일 적용
+    <div className="laptop-scaled">
       <Header />
 
       <main>
@@ -28,7 +29,7 @@ function MainPage() {
       </main>
 
       <FloatingMenu />
-    </>
+    </div>
   )
 }
 

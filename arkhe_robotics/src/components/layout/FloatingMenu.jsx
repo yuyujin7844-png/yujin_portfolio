@@ -4,13 +4,14 @@ import { COMPANY, homeSection } from '../../utils/links'
 
 // order: 모바일 시안은 채용이 회사소개서보다 위에 있다
 const QUICK_MENU = [
-  { label: '도입 문의', icon: 'floating-contact', href: homeSection('contact'), text: 'text-[11px] xl:text-[14px]', order: 'order-1' },
-  { label: '회사소개서', icon: 'floating-company', href: COMPANY, text: 'text-[11px] xl:text-[14px]', order: 'order-3 xl:order-2' },
-  { label: '채용', icon: 'floating-career', href: homeSection('career'), text: 'text-[12.7px] xl:text-[16px]', order: 'order-2 xl:order-3' },
+  { label: '도입 문의', icon: 'floating-contact', href: homeSection('contact'), text: 'text-[10px]', order: 'order-1' },
+  { label: '회사소개서', icon: 'floating-company', href: COMPANY, text: 'text-[10px]', order: 'order-3 xl:order-2' },
+  { label: '채용', icon: 'floating-career', href: homeSection('career'), text: 'text-[10px]', order: 'order-2 xl:order-3' },
 ]
 
-// 피그마 "플러팅 메뉴" — 웹(1280~): 112 x 449 패널, 우측 중앙 고정
-// 모바일·태블릿: 배경 없는 58.6px 버튼, 히어로를 지나면 우측 하단에 표시
+// 피그마 "플러팅 메뉴"를 1/2 크기로 — 웹·노트북(1025~): 56 x 225 패널, 우측 중앙 고정
+// 모바일·태블릿: 배경 없는 29px 버튼, 히어로를 지나면 우측 하단에 표시
+// 라벨은 절반(7px)이면 읽을 수 없어 10px로 유지
 function FloatingMenu() {
   const [passedHero, setPassedHero] = useState(false)
 
@@ -25,15 +26,15 @@ function FloatingMenu() {
 
   return (
     <aside
-      className={`fixed bottom-5 right-[7px] z-40 flex flex-col items-center transition-[opacity,visibility] duration-300 xl:visible xl:bottom-auto xl:right-4 xl:top-1/2 xl:block xl:h-[449px] xl:w-[112px] xl:-translate-y-1/2 xl:rounded-[10px] xl:bg-[rgba(109,109,109,0.3)] xl:pt-[23px] xl:opacity-100 min-[1920px]:right-[105px] ${
+      className={`fixed bottom-5 right-[7px] z-40 flex flex-col items-center transition-[opacity,visibility] duration-300 xl:visible xl:bottom-auto xl:right-4 xl:top-1/2 xl:block xl:h-[225px] xl:w-[56px] xl:-translate-y-1/2 xl:rounded-[5px] xl:bg-[rgba(109,109,109,0.3)] xl:pt-[10px] xl:opacity-100 min-[1920px]:right-[105px] laptop:right-[max(2px,calc((100vw-1160px)/4-28px))] ${
         passedHero ? 'visible opacity-100' : 'invisible opacity-0'
       }`}
     >
-      <ul className="flex flex-col items-center gap-[12px] xl:gap-[14px]">
+      <ul className="flex flex-col items-center gap-[8px] xl:gap-[5px]">
         {QUICK_MENU.map((item) => (
           <li key={item.label} className={item.order}>
             <a href={item.href} className="group flex flex-col items-center">
-              <span className="relative block size-[58.6px] xl:size-[74px]">
+              <span className="relative block size-[29.3px] xl:size-[37px]">
                 <img
                   src={asset(`ic/${item.icon}.svg`)}
                   alt=""
@@ -50,18 +51,18 @@ function FloatingMenu() {
                 />
               </span>
               {/* 배경 패널이 없는 모바일에서는 그림자로 가독성 확보 */}
-              <span className={`mt-[2px] ${item.text} font-normal text-gray-250 max-xl:[text-shadow:0_0_4px_rgba(0,0,0,0.8)]`}>{item.label}</span>
+              <span className={`mt-px ${item.text} whitespace-nowrap font-normal leading-[12px] text-gray-250 max-xl:[text-shadow:0_0_4px_rgba(0,0,0,0.8)]`}>{item.label}</span>
             </a>
           </li>
         ))}
       </ul>
 
-      {/* up: 74px 슬롯, SVG는 그림자 포함 90px (사방 10.81%) */}
+      {/* up: 37px 슬롯, SVG는 그림자가 사방 10.81% 더 크다 / before: 작은 버튼을 누르기 쉽게 터치 영역만 넓힘 */}
       <button
         type="button"
         onClick={scrollToTop}
         aria-label="맨 위로"
-        className="relative mt-[15px] size-[58.6px] transition-transform duration-200 hover:-translate-y-[3px] xl:absolute xl:left-[19px] xl:top-[360px] xl:mt-0 xl:size-[74px]"
+        className="relative mt-[10px] size-[29.3px] transition-transform duration-200 before:absolute before:-inset-[7px] hover:-translate-y-[3px] xl:absolute xl:left-[9.5px] xl:top-[177px] xl:mt-0 xl:size-[37px] xl:before:inset-0"
       >
         <img
           src={asset('ic/floating-up.svg')}

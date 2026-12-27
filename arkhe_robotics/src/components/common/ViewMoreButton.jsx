@@ -9,7 +9,7 @@ function ViewMoreButton({ variant = 'outline', href = '#', className = '' }) {
   return (
     <a
       href={href}
-      className={`inline-flex shrink-0 items-center justify-center font-unbounded md:h-[56px] md:w-[239px] md:text-[16px] font-normal transition-colors duration-200 ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center font-unbounded md:h-[56px] md:w-[239px] md:text-[16px] laptop:h-[45px] laptop:w-[191px] font-normal transition-colors duration-200 ${VARIANTS[variant]} ${className}`}
     >
       VIEW MORE
     </a>

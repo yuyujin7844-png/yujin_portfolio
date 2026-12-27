@@ -33,20 +33,19 @@ function InfoCard({ id, title, desc, image, overlay, button }) {
       <img src={asset(`img/${image}`)} alt="" className="absolute inset-0 size-full object-cover" />
       <div className={`absolute inset-0 transition-opacity duration-300 ${overlay} ${reveal}`} />
 
-      <h3 className="absolute left-[16px] top-[16px] text-[14.7px] font-bold md:left-[36px] md:top-[36px] md:text-[32px]">{title}</h3>
-      <p className={`absolute left-[16px] top-[40px] text-[11px] font-medium leading-[1.5] md:left-[36px] md:top-[88px] md:text-[16px] transition-opacity duration-300 ${reveal}`}>
+      <h3 className="absolute left-[16px] top-[16px] text-[14.7px] font-bold md:left-[36px] md:top-[36px] md:text-[32px] laptop:left-[29px] laptop:top-[29px] laptop:text-[26px]">{title}</h3>
+      <p className={`absolute left-[16px] top-[40px] text-[11px] font-medium leading-[1.5] md:left-[36px] md:top-[88px] transition-opacity md:text-[16px] laptop:left-[29px] laptop:top-[70px] duration-300 ${reveal}`}>
         {desc[0]}
         <br />
         {desc[1]}
       </p>
 
-      {/* 1280 미만은 플로팅 메뉴에 가리지 않도록 버튼을 안쪽(54px)으로 */}
       <a
         href={`#${id}`}
-        className={`absolute pointer-events-none bottom-[16px] right-[54px] flex size-[56px] items-center justify-center transition-opacity duration-300 group-hover:pointer-events-auto group-focus-within:pointer-events-auto md:bottom-[36px] xl:right-[36px] md:size-[94px] ${reveal}`}
+        className={`pointer-events-none absolute bottom-[16px] right-[36px] flex size-[56px] items-center justify-center transition-opacity duration-300 group-hover:pointer-events-auto group-focus-within:pointer-events-auto md:bottom-[36px] md:size-[94px] laptop:bottom-[29px] laptop:right-[29px] laptop:size-[80px] ${reveal}`}
       >
         <img src={asset('ic/btn-circle.svg')} alt="" width="94" height="94" className="absolute inset-0 size-full" />
-        <span className="relative text-[11px] font-medium md:text-[18px]">{button}</span>
+        <span className="relative text-[11px] font-medium md:text-[18px] laptop:text-[16px]">{button}</span>
       </a>
     </article>
   )
@@ -54,9 +53,9 @@ function InfoCard({ id, title, desc, image, overlay, button }) {
 
 function ContactCareerSection() {
   return (
-    <section className="pb-[146px] pt-[212px] md:pb-[436px] md:pt-[525px]">
+    <section className="pb-[146px] pt-[212px] md:pb-[436px] md:pt-[525px] laptop:pb-[262px] laptop:pt-[315px]">
       {/* 모바일 카드 폭 313 (360 기준) */}
-      <div className="container-content grid gap-[26px] max-md:px-[23.5px] md:gap-[19px] lg:grid-cols-2">
+      <div className="container-content grid gap-[26px] max-md:px-[23.5px] md:gap-[19px] laptop:gap-[15px] lg:grid-cols-2">
         {CARDS.map((card) => (
           <InfoCard key={card.id} {...card} />
         ))}

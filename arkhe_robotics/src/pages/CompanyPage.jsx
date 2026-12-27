@@ -8,15 +8,16 @@ import HistorySection from '../sections/company/HistorySection'
 
 function CompanyPage() {
   return (
-    <>
-      <Header active="Company" />
+    // laptop-scaled: 노트북 구간(1025~1600px) 축소 스타일 적용
+    <div className="laptop-scaled">
+      <Header active="Company" showBack />
 
       <main>
         <CompanyHero />
         <WhyArkheSection />
 
-        {/* 피그마 하단 그라데이션 (#1D1D20 → #54565D → #FFFFFF) */}
-        <div className="bg-section-company">
+        {/* 피그마 하단 그라데이션 (#1D1D20 → #54565D → #FFFFFF, 모바일은 중간에 #B1B2B5) */}
+        <div className="bg-section-company-mobile md:bg-section-company">
           <CoreValuesSection />
           <HistorySection />
           <Footer tone="light" />
@@ -24,7 +25,7 @@ function CompanyPage() {
       </main>
 
       <FloatingMenu />
-    </>
+    </div>
   )
 }
 

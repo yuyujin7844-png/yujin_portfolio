@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 순환 다이어그램의 원이 큰 원을 따라 움직이도록 각도 자체를 전환 */
+@property --cycle-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 180deg;
+}
+
 @layer base {
   html {
     /* 피그마 텍스트는 line-height: normal 기준 */
@@ -13,6 +20,12 @@
   @screen md {
     html {
       scroll-padding-top: 98px;
+    }
+  }
+
+  @media (min-width: 1025px) and (max-width: 1600.98px) {
+    html:has(.laptop-scaled) {
+      scroll-padding-top: 76px;
     }
   }
 
@@ -44,5 +57,56 @@
   /* 1440 콘텐츠 폭 + 좁은 화면 좌우 여백 */
   .container-content {
     @apply mx-auto w-full max-w-[1480px] px-5;
+  }
+
+  /* 노트북(1025~1600): 콘텐츠 최대 1160, 좌우 여백 60 — 플로팅 메뉴(폭 56)가 여백 안에 들어간다 */
+  @media (min-width: 1025px) and (max-width: 1600.98px) {
+    .laptop-scaled .container-content {
+      max-width: 1280px;
+      padding-inline: 60px;
+    }
+  }
+
+  /* 순환 다이어그램 (CycleDiagram) — 이동 1초, 링 한 바퀴 3초 */
+  .cycle-node {
+    position: absolute;
+    border-radius: 9999px;
+    transform: translate(calc(cos(var(--cycle-angle)) * var(--rx)), calc(sin(var(--cycle-angle)) * var(--ry)))
+      translate(-50%, -50%);
+    transition-property: --cycle-angle, left, top, width, height, background-color, color;
+    transition-duration: 1s;
+    transition-timing-function: ease-in-out;
+  }
+  .cycle-part {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: top 1s ease-in-out, width 1s ease-in-out, height 1s ease-in-out, font-size 1s ease-in-out;
+  }
+  .cycle-ring {
+    animation: cycle-lap 3s linear both;
+  }
+  .cycle-ring-wait {
+    animation-delay: 1s;
+  }
+  @keyframes cycle-lap {
+    0% {
+      opacity: 0;
+      transform: rotate(0deg);
+    }
+    8%,
+    94% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(360deg);
+    }
+  }
+  /* '동작 줄이기' 설정: 첫 요소가 강조된 정지 화면 */
+  @media (prefers-reduced-motion: reduce) {
+    .cycle-ring {
+      animation: none;
+    }
   }
 }

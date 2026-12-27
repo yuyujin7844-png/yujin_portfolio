@@ -1,12 +1,16 @@
+import plugin from 'tailwindcss/plugin'
+
 /** @type {import('tailwindcss').Config} */
 // 피그마(ARKHE Robotics_main, 1920 기준) 값을 그대로 옮긴 디자인 토큰
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      // 모바일: ~768px / 태블릿: md(769px~) / 웹 시안: xl(1280px~)
+      // 모바일 ~768 / 태블릿 md 769~1024 / 노트북 1025~1600 / 웹 시안 1601~
+      // xl(1025~)은 노트북·웹 공통 배치, 노트북 전용 크기는 아래 laptop: 으로 지정
       screens: {
         md: '769px',
+        xl: '1025px',
       },
       colors: {
         brand: '#F81D21', // 섹션 타이틀, 포인트 컬러
@@ -53,6 +57,8 @@ export default {
       backgroundImage: {
         'section-company':
           'linear-gradient(180deg, #1D1D20 0%, #54565D 18.75%, #FFFFFF 86.538%, #FFFFFF 100%)',
+        'section-company-mobile':
+          'linear-gradient(180deg, #1D1D20 0%, #54565D 36.538%, #B1B2B5 71.154%, #FFFFFF 100%)',
         'history-fade':
           'linear-gradient(180deg, rgba(247,247,247,0) 0%, rgba(229,229,223,0.5) 50%, #D5D5D4 100%)',
         'section-business': 'linear-gradient(180deg, #000000 0%, #0A0A0B 100%)',
@@ -66,5 +72,11 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // laptop: 1025~1600px에서만 적용. 페이지 최상위 .laptop-scaled 안에서 동작하고,
+    // 부모 선택자 덕분에 우선순위가 높아 md:/xl: 값을 항상 덮어쓴다
+    plugin(({ addVariant }) => {
+      addVariant('laptop', '@media (min-width: 1025px) and (max-width: 1600.98px) { .laptop-scaled & }')
+    }),
+  ],
 }

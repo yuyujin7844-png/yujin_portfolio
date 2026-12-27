@@ -3,8 +3,8 @@
 function SectionTitle({ title, subtitle, subtitleGap = 'md:mt-[15px]', subtitleWeight = 'font-normal', align = 'center', className = '' }) {
   return (
     <div className={`${align === 'center' ? 'text-center' : 'text-center xl:text-left'} ${className}`}>
-      <h2 className="font-unbounded text-[18px] font-normal text-brand md:text-[30px]">{title}</h2>
-      <p className={`mt-2 ${subtitleGap} text-[16px] md:text-[20px] ${subtitleWeight} text-gray-250`}>{subtitle}</p>
+      <h2 className="font-unbounded text-[18px] font-normal text-brand md:text-[30px] laptop:text-[24px]">{title}</h2>
+      <p className={`mt-2 ${subtitleGap} text-[16px] md:text-[20px] laptop:text-[16px] ${subtitleWeight} text-gray-250`}>{subtitle}</p>
     </div>
   )
 }

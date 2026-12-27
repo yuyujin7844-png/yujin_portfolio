@@ -1,14 +1,23 @@
 import { asset } from '../../utils/asset'
 
+// 모바일은 이미지가 다음 섹션 위로 137px 내려오므로 세로로는 자르지 않는다
 function CompanyHero() {
   return (
-    <section className="relative h-[1000px] overflow-hidden bg-black">
-      <img src={asset('img/company-hero.webp')} alt="" className="absolute inset-0 size-full object-cover" />
+    <section className="relative z-10 h-[379px] overflow-x-clip bg-[#080708] md:h-[1000px] md:overflow-hidden md:bg-black laptop:h-[720px]">
+      <img
+        src={asset('img/company-hero.webp')}
+        alt=""
+        className="absolute left-1/2 top-[221px] h-[295px] w-[max(528px,100%)] max-w-none -translate-x-1/2 object-cover object-bottom md:object-center md:inset-0 md:size-full md:translate-x-0 laptop:object-bottom"
+      />
 
-      <div className="relative px-5 pt-[325px] text-center">
-        <p className="font-unbounded text-[24px] font-normal text-brand">Company</p>
-        <h1 className="mt-[10px] text-[35px] font-medium text-gray-250">사람과 로봇이 함께 일하는 내일의 시작</h1>
-        <p className="mt-[75px] text-[20px] text-white">누구나 현장에서 바로 쓸 수 있는 정밀한 피지컬 AI를 만듭니다</p>
+      <div className="relative px-5 pt-[303px] text-center md:pt-[325px] laptop:pt-[234px]">
+        <p className="font-unbounded text-[20px] font-normal text-brand md:text-[24px] laptop:text-[20px]">Company</p>
+        <h1 className="mt-[8px] text-[16px] font-medium text-gray-250 md:mt-[10px] md:text-[35px] laptop:text-[28px]">
+          사람과 로봇이 함께 일하는 내일의 시작
+        </h1>
+        <p className="mt-[75px] hidden text-[20px] text-white md:block laptop:mt-[54px] laptop:text-[16px]">
+          누구나 현장에서 바로 쓸 수 있는 정밀한 피지컬 AI를 만듭니다
+        </p>
       </div>
     </section>
   )

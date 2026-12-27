@@ -1,9 +1,9 @@
-import { Box, Button, Typography } from '@mui/material';
+import { Box, Button, Link, Typography } from '@mui/material';
 import Container from '../components/ui/Container.jsx';
 import CroppedImage from '../components/ui/CroppedImage.jsx';
 import { COLORS } from '../theme.js';
 import { SET_PRODUCT, won } from '../data/content.js';
-import { asset } from '../utils/asset.js';
+import { asset, pageUrl } from '../utils/asset.js';
 
 // 화면에는 숨기고 스크린리더만 읽는 텍스트 (sx에서 width: 1은 100%라 '1px'로 지정)
 const visuallyHidden = {
@@ -39,6 +39,8 @@ export default function SetSection() {
           }}
         >
           <CroppedImage
+            component="a"
+            href={pageUrl('detail/')}
             src={asset('img/all-product.webp')}
             alt="티트리 가지와 돌 위에 놓인 수딩 토너, 세럼, 크림 세트"
             crop={{ left: 1.78, top: -19.99, width: 931.62, height: 519.94 }}
@@ -69,7 +71,9 @@ export default function SetSection() {
               component="h2"
               sx={{ order: { xs: 1, md: 0 }, textAlign: { xs: 'center', md: 'left' }, fontSize: { xs: 20, md: 26, lg: 34 }, fontWeight: 500, color: COLORS.greenDeep, lineHeight: 'normal' }}
             >
-              {SET_PRODUCT.name}
+              <Link href={pageUrl('detail/')} underline="hover" color="inherit">
+                {SET_PRODUCT.name}
+              </Link>
             </Typography>
             <Typography sx={{ order: { xs: 3, md: 0 }, mt: { xs: '14px', md: '24px', lg: '42px' }, fontSize: { xs: 18, lg: 21 }, color: COLORS.text, lineHeight: 'normal' }}>
               {SET_PRODUCT.line}
@@ -111,6 +115,7 @@ export default function SetSection() {
 
             {/* 모바일 시안에만 있는 구매 버튼 */}
             <Button
+              href={pageUrl('detail/')}
               sx={{
                 order: 6,
                 display: { xs: 'inline-flex', md: 'none' },

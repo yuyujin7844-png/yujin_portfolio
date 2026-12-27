@@ -4,7 +4,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import Container from '../ui/Container.jsx';
 import { COLORS, FONT, HEADER_HEIGHT } from '../../theme.js';
 import { NAV_ITEMS } from '../../data/content.js';
-import { asset } from '../../utils/asset.js';
+import { asset, pageUrl } from '../../utils/asset.js';
 
 const ICONS = [
   { key: 'search', label: '검색', src: 'ic/ic-search.svg', w: 17.0828, h: 17.7398 },
@@ -14,8 +14,11 @@ const ICONS = [
 
 // 상단 고정 헤더 (높이 90, 반투명 배경) 
 // 모바일(~768): 높이 69, 가운데 로고 + 오른쪽 메뉴 버튼. 검색·로그인·장바구니는 메뉴 안으로 이동
-export default function Header() {
+// variant="sub" : 세트 구매 페이지 — 메뉴가 메인 페이지의 각 섹션으로 이동하고, 모바일에 뒤로가기가 생긴다
+export default function Header({ variant = 'main' }) {
   const [open, setOpen] = useState(false);
+  const isSub = variant === 'sub';
+  const home = isSub ? pageUrl() : '';
 
   return (
     <Box
@@ -32,7 +35,16 @@ export default function Header() {
       }}
     >
       <Container sx={{ height: '100%', display: 'flex', alignItems: 'center' }}>
-        <Link href="#top" aria-label="LEUCOS 홈" sx={{
+        {isSub && (
+          <Link
+            href={pageUrl()}
+            aria-label="메인으로 돌아가기"
+            sx={{ display: { xs: 'grid', md: 'none' }, placeItems: 'center', width: 36, height: 36, ml: '-12px' }}
+          >
+            <Box component="img" src={asset('ic/back.svg')} alt="" width={20} height={20} />
+          </Link>
+        )}
+        <Link href={isSub ? home : '#top'} aria-label="LEUCOS 홈" sx={{
             display: 'block',
             flexShrink: 0,
             // 모바일: 화면 가운데 고정
@@ -60,7 +72,7 @@ export default function Header() {
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.label}
-              href={item.href}
+              href={`${home}${item.href}`}
               underline="none"
               sx={{
                 fontFamily: FONT,
@@ -108,7 +120,7 @@ export default function Header() {
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.label}
-                href={item.href}
+                href={`${home}${item.href}`}
                 underline="none"
                 onClick={() => setOpen(false)}
                 sx={{ fontSize: 20, fontWeight: 500, color: COLORS.green }}

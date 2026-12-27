@@ -28,6 +28,16 @@ export const COLORS = {
   footerBar: '#101613',
   copyright: '#C4C4C4',
   notice: '#BEBBBB',
+  // 세트 구매 페이지
+  ink333: '#333333',
+  gray585: '#585E5A',
+  gray4f: '#4F5250',
+  caption73: '#737774',
+  review: '#7B847E', // 별점·리뷰, 정가(취소선)
+  sale: '#F61B1F', // 할인율
+  stepper: '#B4B4B4',
+  tag: '#97A09A',
+  tagMobile: '#ACACAC',
   heroVeil: 'rgba(189, 189, 180, 0.53)', // 모바일 히어로 가운데 베일
 };
 
@@ -37,6 +47,9 @@ export const FONT = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD 
 export const CONTENT_MAX_WIDTH = 1440;
 export const PAGE_PX = { xs: '20px', md: '40px' };
 export const HEADER_HEIGHT = { xs: 69, md: 90 };
+
+// 세트 구매 페이지 섹션 타이틀 크기 (웹 54 / 모바일 20)
+export const SECTION_TITLE_SIZE = { xs: 20, md: 'clamp(34px, 3.55vw, 54px)' };
 
 // ── 브레이크포인트 ─────────────────────────────────────────────
 // xs(0~768): 모바일 시안(360 기준) / md(769~1199): 태블릿 / lg(1200~): 웹 시안(1920 기준)

@@ -1,12 +1,15 @@
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import FloatingMenu from '../components/layout/FloatingMenu'
+import useScrollToHash from '../hooks/useScrollToHash'
 import CompanyHero from '../sections/company/CompanyHero'
 import WhyArkheSection from '../sections/company/WhyArkheSection'
 import CoreValuesSection from '../sections/company/CoreValuesSection'
 import HistorySection from '../sections/company/HistorySection'
 
 function CompanyPage() {
+  useScrollToHash()
+
   return (
     // laptop-scaled: 노트북 구간(1025~1600px) 축소 스타일 적용
     <div className="laptop-scaled">

@@ -67,6 +67,56 @@
     }
   }
 
+  /* 스크롤은 되지만 스크롤바는 보이지 않게 */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 아래에서 부드럽게 올라오며 투명 → 선명해지는 등장 효과. 시작 시점은 --delay, 길이는 --duration
+     부모가 data-reveal="wait"이면 play로 바뀔 때까지 숨은 채 기다린다 */
+  .reveal {
+    animation: reveal-in var(--duration, 1.4s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+  }
+  [data-reveal='wait'] .reveal {
+    animation-play-state: paused;
+  }
+  /* transform을 이미 쓰는 요소(회전된 이미지 등)와 겹치지 않도록 translate 속성을 사용 */
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
+  }
+
+  /* 연혁: 현재 연도 원 둘레의 깜박이는 투명 빨간 원 */
+  .history-pulse {
+    opacity: 0.27;
+    animation: history-pulse 1s ease-in-out infinite alternate;
+  }
+  @keyframes history-pulse {
+    from {
+      opacity: 0.4;
+      transform: scale(1.15);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .history-pulse {
+      animation: none;
+    }
+  }
+
   /* 순환 다이어그램 (CycleDiagram) — 이동 1초, 링 한 바퀴 3초 */
   .cycle-node {
     position: absolute;

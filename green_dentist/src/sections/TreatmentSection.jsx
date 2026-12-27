@@ -45,7 +45,7 @@ export default function TreatmentSection() {
           en="TREATMENT"
           enFont={MARU.semiBold}
           title="온 가족의 치아를 함께 돌봅니다"
-          desc="아이의 첫 치과부터 부모님의 임플란트까지, 그린치과의원과 함께 하세요."
+          desc="아이의 첫 치과부터 부모님의 임플란트까지, 그린치과의원과 함께하세요."
           descSize={{ md: 16, xl: 18 }}
           descSx={{ display: { xs: 'none', md: 'block' } }}
         />

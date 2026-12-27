@@ -7,14 +7,16 @@ export const NAV_ITEMS = [
   { label: '온라인 예약' },
 ];
 
-export const PHONE = '052.123.1234';
-export const PHONE_HREF = 'tel:052-123-1234';
+// 병원 정보 — 오시는 길과 푸터가 함께 쓴다 (가상 병원이라 전화는 연결하지 않음)
+export const ADDRESS = '울산광역시 동구 전하로 3335 그린센터 5층';
+export const PHONE = '052-000-0000';
+export const DISCLAIMER = '본 사이트는 포트폴리오용으로 제작한 가상 병원입니다.';
 
 export const TREATMENTS = [
   { key: 'kids', title: '소아치과', desc: '아이가 치과를 무서워하지 않도록, 눈높이에 맞춰 진료합니다.' },
-  { key: 'conserve', title: '보존치료', desc: '충치, 신경치료처럼 내 치아를 지키는 치료입니다' },
+  { key: 'conserve', title: '보존치료', desc: '충치, 신경치료처럼 내 치아를 지키는 치료입니다.' },
   { key: 'ortho', title: '치아교정', desc: '고르지 않은 치열을 바르게, 투명교정도 가능합니다.' },
-  { key: 'aesthetic', title: '심미치료', desc: '미백, 라미네이트로 더 밝고 고른 미소를 만듭니다' },
+  { key: 'aesthetic', title: '심미치료', desc: '미백, 라미네이트로 더 밝고 고른 미소를 만듭니다.' },
   { key: 'implant', title: '임플란트', desc: '빠진 치아를 자연치아처럼 단단하게 되살립니다.', page: 'treatment/' },
 ];
 

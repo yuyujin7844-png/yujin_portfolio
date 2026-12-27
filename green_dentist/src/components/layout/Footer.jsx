@@ -1,15 +1,15 @@
 import { Box, ButtonBase, Typography } from '@mui/material';
 import Container from '../ui/Container.jsx';
 import { COLORS, MARU } from '../../theme.js';
-import { SNS } from '../../data/content.js';
+import { ADDRESS, DISCLAIMER, DOCTORS, PHONE, SNS } from '../../data/content.js';
 import { asset } from '../../utils/asset.js';
 
-const INFO = ['대표자 김OO | 사업자등록번호 000-00-00000', '울산광역시 동구 전하로3335 그린센터 5층', 'T. 052-123-1234 | F. 052-000-0001'];
+const INFO = [`대표자 ${DOCTORS[0].name} | 사업자등록번호 000-00-00000`, ADDRESS, `T. ${PHONE} | F. 052-000-0001`];
 
-// 웹 364 / 모바일 265 (아래 100px은 고정 메뉴 자리)
+// 웹 364 / 모바일 285 (아래 100px은 고정 메뉴 자리)
 export default function Footer({ onNotice }) {
   return (
-    <Box component="footer" sx={{ bgcolor: COLORS.footerBg, height: { xs: 265, md: 320, lg: 292, xl: 364 }, pt: { xs: '19px', md: '40px', lg: '60px', xl: '76px' } }}>
+    <Box component="footer" sx={{ bgcolor: COLORS.footerBg, height: { xs: 285, md: 344, lg: 304, xl: 364 }, pt: { xs: '19px', md: '40px', lg: '60px', xl: '76px' } }}>
       <Container>
         <Box sx={{ position: 'relative', textAlign: { xs: 'center', md: 'left' } }}>
           <Typography
@@ -60,6 +60,7 @@ export default function Footer({ onNotice }) {
           >
             © 2026 GREEN DENTAL CLINIC. All Rights Reserved.
           </Typography>
+          <Typography sx={{ mt: { xs: '6px', md: '6px', xl: '8px' }, fontSize: { xs: 11, md: 13, xl: 16 }, color: { xs: '#9C9C9C', md: COLORS.footerText }, lineHeight: 'normal' }}>{DISCLAIMER}</Typography>
         </Box>
       </Container>
     </Box>

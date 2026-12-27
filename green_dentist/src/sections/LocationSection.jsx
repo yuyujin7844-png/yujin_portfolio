@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import Container from '../components/ui/Container.jsx';
 import { COLORS } from '../theme.js';
-import { HOURS, PHONE, PHONE_HREF } from '../data/content.js';
+import { ADDRESS, HOURS, PHONE } from '../data/content.js';
 import { asset } from '../utils/asset.js';
 
 function InfoLabel({ children }) {
@@ -42,7 +42,7 @@ export default function LocationSection() {
           <Typography component="h2" sx={{ fontSize: { xs: 16, md: 32, lg: 34, xl: 42 }, fontWeight: 500, color: COLORS.ink }}>
             오시는 길
           </Typography>
-          <Typography sx={{ mt: { xs: '4px', md: '10px', lg: '14px', xl: '18px' }, fontSize: { xs: 12, md: 16, xl: 20 }, color: COLORS.text }}>울산광역시 동구 전하로3335 그린센터 5층</Typography>
+          <Typography sx={{ mt: { xs: '4px', md: '10px', lg: '14px', xl: '18px' }, fontSize: { xs: 12, md: 16, xl: 20 }, color: COLORS.text }}>{ADDRESS}</Typography>
         </Box>
 
         <Box
@@ -82,10 +82,8 @@ export default function LocationSection() {
         >
           <Box sx={{ display: 'flex', alignItems: { xs: 'flex-start', lg: 'center' }, width: { xs: '48.4%', md: '50%', lg: 'auto' } }}>
             <InfoLabel>대표전화</InfoLabel>
-            <Box component="dd" sx={{ m: 0 }}>
-              <Box component="a" href={PHONE_HREF} sx={{ display: 'block', fontSize: { xs: 14, md: 24, lg: 27, xl: 34 }, fontWeight: 500, color: COLORS.phone, textDecoration: 'none', whiteSpace: 'nowrap', lineHeight: { xs: '14px', md: '24px', lg: '32px', xl: '41px' }, '&:hover': { textDecoration: 'underline' } }}>
-                {PHONE}
-              </Box>
+            <Box component="dd" sx={{ m: 0, fontSize: { xs: 'clamp(12.5px, 3.6vw, 14px)', md: 24, lg: 27, xl: 34 }, letterSpacing: { xs: '-0.02em', md: 0 }, fontWeight: 500, color: COLORS.phone, whiteSpace: 'nowrap', lineHeight: { xs: '14px', md: '24px', lg: '32px', xl: '41px' } }}>
+              {PHONE}
             </Box>
           </Box>
 

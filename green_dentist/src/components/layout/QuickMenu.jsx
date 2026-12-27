@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Box, ButtonBase } from '@mui/material';
 import { COLORS, FONT } from '../../theme.js';
-import { PHONE_HREF } from '../../data/content.js';
 import { asset, sectionUrl } from '../../utils/asset.js';
 
 // 아이콘 크기는 웹 시안 / 모바일 시안
 const ITEMS = [
   { key: 'home', label: '홈', section: '#top', mobileOnly: true, mobile: [30, 31] },
   { key: 'naver', label: '네이버 예약', web: [42, 41], mobile: [31, 30] },
-  { key: 'tel', label: '전화 상담', href: PHONE_HREF, web: [45, 42], mobile: [33, 31] },
+  { key: 'tel', label: '전화 상담', web: [45, 42], mobile: [33, 31] },
   { key: 'location', label: '오시는 길', section: '#location', web: [28, 45], mobile: [22, 33] },
 ];
 
@@ -25,10 +24,8 @@ export default function QuickMenu({ onReserve }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const linkProps = (item) => {
-    if (item.section) return { href: sectionUrl(item.section) };
-    return item.href ? { href: item.href } : { onClick: onReserve };
-  };
+  // 갈 섹션이 없는 메뉴(예약·전화)는 안내 문구를 띄운다
+  const linkProps = (item) => (item.section ? { href: sectionUrl(item.section) } : { onClick: onReserve });
   const toTop = () => window.scrollTo({ top: 0 });
 
   return (

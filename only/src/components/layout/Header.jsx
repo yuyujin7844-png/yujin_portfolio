@@ -8,6 +8,9 @@ import { asset, pageUrl, sectionUrl } from '../../utils/asset.js';
 
 const focus = { '&.Mui-focusVisible': { outline: '1px solid #888888', outlineOffset: 4 } };
 
+// 현재 메뉴 글자. 모든 메뉴가 이 크기의 보이지 않는 글자(::after)로 너비를 미리 잡아 두어, 현재 메뉴가 바뀌어도 자리가 움직이지 않는다
+const ACTIVE = { fontSize: { md: 17, lg: 18, xl: 22 }, fontWeight: 600 };
+
 const hrefOf = (item) => {
   if (item.page) return pageUrl(item.page);
   return item.section && sectionUrl(item.section);
@@ -56,7 +59,7 @@ export default function Header({ current, onNotice }) {
               key={item.label}
               disableRipple
               {...linkProps(item)}
-              sx={{ fontFamily: JOST, fontSize: item.label === current ? { md: 17, lg: 18, xl: 22 } : { md: 16, lg: 17, xl: 20 }, fontWeight: item.label === current ? 600 : 400, color: isSub ? COLORS.navLight : COLORS.ink, lineHeight: 1.45, whiteSpace: 'nowrap', backgroundImage: 'linear-gradient(currentColor, currentColor)', backgroundRepeat: 'no-repeat', backgroundPosition: '0 100%', backgroundSize: '0 1px', transition: 'background-size .3s', '&:hover': { backgroundSize: '100% 1px' }, ...focus }}
+              sx={{ fontFamily: JOST, flexDirection: 'column', ...(item.label === current ? ACTIVE : { fontSize: { md: 16, lg: 17, xl: 20 } }), '&::after': { content: `"${item.label}"`, height: 0, overflow: 'hidden', visibility: 'hidden', ...ACTIVE }, color: isSub ? COLORS.navLight : COLORS.ink, lineHeight: { md: '25px', lg: '26px', xl: '32px' }, whiteSpace: 'nowrap', backgroundImage: 'linear-gradient(currentColor, currentColor)', backgroundRepeat: 'no-repeat', backgroundPosition: '0 100%', backgroundSize: '0 1px', transition: 'background-size .3s', '&:hover': { backgroundSize: '100% 1px' }, ...focus }}
             >
               {item.label}
             </ButtonBase>

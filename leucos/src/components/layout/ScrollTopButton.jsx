@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Box, ButtonBase } from '@mui/material';
 import { asset } from '../../utils/asset.js';
 
-// 맨 위로 버튼 (102px, 그림자 포함 SVG 113.6px) — 히어로를 지나면 나타남 (모바일 시안에는 없어 769px부터 표시)
+// 맨 위로 버튼 (시안 102px의 절반인 51px, 태블릿 36px) — 히어로를 지나면 나타남 (모바일 시안에는 없어 769px부터 표시)
 export default function ScrollTopButton() {
   const [visible, setVisible] = useState(false);
 
@@ -23,8 +23,8 @@ export default function ScrollTopButton() {
         zIndex: 15,
         right: { md: 24, lg: 48 },
         bottom: { md: 24, lg: 40 },
-        width: { md: 72, lg: 102 },
-        height: { md: 72, lg: 102 },
+        width: { md: 36, lg: 51 },
+        height: { md: 36, lg: 51 },
         borderRadius: '50%',
         opacity: visible ? 1 : 0,
         visibility: visible ? 'visible' : 'hidden',

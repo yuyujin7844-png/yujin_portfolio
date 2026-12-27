@@ -4,6 +4,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import Container from '../ui/Container.jsx';
 import { COLORS, FONT, HEADER_HEIGHT } from '../../theme.js';
 import { NAV_ITEMS } from '../../data/content.js';
+import useHeaderVisible from '../../hooks/useHeaderVisible.js';
 import { asset, pageUrl } from '../../utils/asset.js';
 
 const ICONS = [
@@ -17,6 +18,7 @@ const ICONS = [
 // variant="sub" : 세트 구매 페이지 — 메뉴가 메인 페이지의 각 섹션으로 이동하고, 모바일에 뒤로가기가 생긴다
 export default function Header({ variant = 'main' }) {
   const [open, setOpen] = useState(false);
+  const visible = useHeaderVisible();
   const isSub = variant === 'sub';
   const home = isSub ? pageUrl() : '';
 
@@ -32,6 +34,11 @@ export default function Header({ variant = 'main' }) {
         height: HEADER_HEIGHT,
         bgcolor: COLORS.headerBg,
         backdropFilter: 'blur(10px)',
+        transform: visible ? 'none' : 'translateY(-100%)',
+        transition: 'transform .3s ease',
+        // 키보드(Tab)로 메뉴에 들어왔을 때도 보이도록
+        '&:has(:focus-visible)': { transform: 'none' },
+        '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
       }}
     >
       <Container sx={{ height: '100%', display: 'flex', alignItems: 'center' }}>

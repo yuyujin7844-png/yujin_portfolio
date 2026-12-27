@@ -4,6 +4,10 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      // 모바일: ~768px / 태블릿: md(769px~) / 웹 시안: xl(1280px~)
+      screens: {
+        md: '769px',
+      },
       colors: {
         brand: '#F81D21', // 섹션 타이틀, 포인트 컬러
         ink: {
@@ -26,6 +30,9 @@ export default {
           650: '#8A8A93', // 사업 카드 서브텍스트
           700: '#6C6C77', // 뉴스룸 설명
           750: '#4B4B4B', // 연혁 since
+          // 모바일 뉴스룸
+          275: '#EDEDED', // 서브타이틀
+          425: '#C8C8C8', // 설명
           // Company 페이지
           225: '#D1D4DA', // Why ARKHE 본문
         },

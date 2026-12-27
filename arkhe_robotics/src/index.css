@@ -7,7 +7,13 @@
     /* 피그마 텍스트는 line-height: normal 기준 */
     line-height: normal;
     scroll-behavior: smooth;
-    scroll-padding-top: 98px;
+    scroll-padding-top: 66px;
+  }
+
+  @screen md {
+    html {
+      scroll-padding-top: 98px;
+    }
   }
 
   body {

@@ -1,9 +1,10 @@
 // 섹션 상단 타이틀: 빨간 영문(Unbounded 30) + 국문 서브타이틀(Pretendard 20)
-function SectionTitle({ title, subtitle, subtitleGap = 'mt-[15px]', subtitleWeight = 'font-normal', align = 'center', className = '' }) {
+// 모바일은 18 / 16, align="left"도 세로로 쌓이는 xl 미만에서는 가운데 정렬
+function SectionTitle({ title, subtitle, subtitleGap = 'md:mt-[15px]', subtitleWeight = 'font-normal', align = 'center', className = '' }) {
   return (
-    <div className={`${align === 'center' ? 'text-center' : 'text-left'} ${className}`}>
-      <h2 className="font-unbounded text-[30px] font-normal text-brand">{title}</h2>
-      <p className={`${subtitleGap} text-[20px] ${subtitleWeight} text-gray-250`}>{subtitle}</p>
+    <div className={`${align === 'center' ? 'text-center' : 'text-center xl:text-left'} ${className}`}>
+      <h2 className="font-unbounded text-[18px] font-normal text-brand md:text-[30px]">{title}</h2>
+      <p className={`mt-2 ${subtitleGap} text-[16px] md:text-[20px] ${subtitleWeight} text-gray-250`}>{subtitle}</p>
     </div>
   )
 }

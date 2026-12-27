@@ -1,7 +1,7 @@
 # ARKHE Robotics
 
 피지컬 AI 로보틱스 기업 **ARKHE Robotics**의 메인 페이지입니다.
-[Figma 시안](https://www.figma.com/design/sNAyB4iCa6zz6oOMJHXVWO/?node-id=170-306)(1920 기준)을 기준으로 React + Tailwind CSS로 구현했습니다.
+[Figma 시안](https://www.figma.com/design/sNAyB4iCa6zz6oOMJHXVWO/?node-id=170-306)(1920 기준)과 [모바일 시안](https://www.figma.com/design/sNAyB4iCa6zz6oOMJHXVWO/?node-id=455-14516)(360 기준)을 기준으로 React + Tailwind CSS로 구현했습니다.
 색상·폰트·간격은 피그마 값을 그대로 `tailwind.config.js` 토큰으로 옮겼습니다.
 
 ## 기술 스택
@@ -23,6 +23,16 @@
 
 콘텐츠 폭은 `.container-content`(max-width 1440 + 좌우 20px) 유틸리티로 통일합니다.
 
+## 반응형 (메인)
+
+| 화면 폭 | 레이아웃 |
+|---|---|
+| ~768px | 모바일 시안. 로고 가운데 + 메뉴 버튼(서랍 메뉴) |
+| 769~1279px | 시안 없음. 웹 스타일을 유지하면서 세로로 쌓음 (GNB는 1024px부터 표시) |
+| 1280px~ | 웹 시안 |
+
+모바일에 768px이 포함되도록 Tailwind `md`를 769px로 바꿔 사용합니다 (`tailwind.config.js`의 `screens`).
+
 ## 페이지 구성
 
 Vite 멀티 페이지로 빌드합니다 (`vite.config.js`의 `rollupOptions.input`).
@@ -40,7 +50,7 @@ Vite 멀티 페이지로 빌드합니다 (`vite.config.js`의 `rollupOptions.inp
 |---|---|---|
 | 1 | Hero — The Beginning of Physical AI | `sections/main/HeroSection.jsx` |
 | 2 | Business — 4개 제품 라인업 | `sections/main/BusinessSection.jsx` |
-| 3 | Core Technology — NOUS 원형 다이어그램 | `sections/main/CoreTechSection.jsx` |
+| 3 | Core Technology — NOUS 원형 다이어그램 | `sections/main/CoreTechSection.jsx`, `CycleDiagram.jsx` |
 | 4 | Arkhe in Numbers — 성과 지표 | `sections/main/NumbersSection.jsx` |
 | 5 | Newsroom — 최신 소식 | `sections/main/NewsroomSection.jsx` |
 | 6 | Contact / Career | `sections/main/ContactCareerSection.jsx` |
@@ -54,7 +64,7 @@ Vite 멀티 페이지로 빌드합니다 (`vite.config.js`의 `rollupOptions.inp
 | 3 | Core Values — 정밀함 / 협력 / 진화 (hover 시 설명 노출) | `CoreValuesSection.jsx` |
 | 4 | History — 사옥 이미지 + 연혁 (패널 내부 스크롤) | `HistorySection.jsx` |
 
-공통 레이아웃: `Header`(active 메뉴), `Footer`(tone: dark/light), `FloatingMenu`(우측 퀵메뉴)
+공통 레이아웃: `Header`(active 메뉴), `Footer`(tone: dark/light), `FloatingMenu`(우측 퀵메뉴), `MobileMenu`(1024px 미만 서랍 메뉴)
 
 ## 실행
 

@@ -2,7 +2,7 @@ import { Box, Typography } from '@mui/material';
 import Container from '../components/ui/Container.jsx';
 import SectionTitle from '../components/ui/SectionTitle.jsx';
 import SliderDots from '../components/ui/SliderDots.jsx';
-import useSlider from '../hooks/useSlider.js';
+import useSlider, { LOOP_COPIES } from '../hooks/useSlider.js';
 import { COLORS, MARU } from '../theme.js';
 import { DOCTORS } from '../data/content.js';
 import { asset } from '../utils/asset.js';
@@ -23,10 +23,11 @@ function CareerList({ title, items }) {
 }
 
 // 웹: 사진(569) + 소개 + 이력 상자 / 태블릿: 이력 상자는 사진 아래 / 모바일: 251px 카드(이력 생략)
-function DoctorCard({ doctor }) {
+function DoctorCard({ doctor, copy }) {
   return (
     <Box
       component="li"
+      aria-hidden={copy}
       sx={{
         flex: { xs: '0 0 255px', md: '0 0 100%' },
         scrollSnapAlign: 'start',
@@ -39,7 +40,7 @@ function DoctorCard({ doctor }) {
     >
       <Box component="picture" sx={{ gridRow: { md: '1', lg: '1 / 3' }, display: 'block', height: { xs: 301, md: 360, lg: 559, xl: 699 }, width: { xs: 251, md: 'auto' } }}>
         {doctor.imageMobile && <source media="(max-width: 768.95px)" srcSet={asset(doctor.imageMobile)} />}
-        <Box component="img" src={asset(doctor.image)} alt={`${doctor.name} ${doctor.role}`} loading="lazy" draggable={false} sx={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '10px' }} />
+        <Box component="img" src={asset(doctor.image)} alt={`${doctor.name} ${doctor.role}`} draggable={false} sx={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '10px' }} />
       </Box>
 
       <Box sx={{ pt: { xs: '8px', md: '10px', lg: '18px', xl: '23px' }, pl: { xs: '5px', md: 0 } }}>
@@ -79,7 +80,7 @@ function DoctorCard({ doctor }) {
 }
 
 export default function DoctorSection() {
-  const { trackRef, index, goTo } = useSlider();
+  const { trackRef, index, goTo } = useSlider({ loop: DOCTORS.length });
 
   return (
     <Box component="section" id="doctor" sx={{ pt: { xs: '174px', md: '130px', lg: '215px', xl: '330px' }, pb: { xs: '142px', md: '130px', lg: '300px', xl: '500px' } }}>
@@ -112,9 +113,10 @@ export default function DoctorSection() {
             '&:focus-visible': { outline: `2px solid ${COLORS.green}`, outlineOffset: 4 },
           }}
         >
-          {DOCTORS.map((doctor) => (
-            <DoctorCard key={doctor.key} doctor={doctor} />
-          ))}
+          {/* 1 → 2 → 3 → 1로 이어 보이도록 같은 카드를 여러 벌 그린다 */}
+          {Array.from({ length: LOOP_COPIES }, (_, set) =>
+            DOCTORS.map((doctor) => <DoctorCard key={`${doctor.key}-${set}`} doctor={doctor} copy={set > 0} />)
+          )}
         </Box>
         <SliderDots labels={DOCTORS.map((doctor) => doctor.name)} index={index} onSelect={goTo} sx={{ display: { xs: 'none', md: 'flex' }, mt: { md: '32px', lg: '40px', xl: '51px' } }} />
       </Container>

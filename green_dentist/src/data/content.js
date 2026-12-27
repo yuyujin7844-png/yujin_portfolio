@@ -1,9 +1,9 @@
-// 헤더 메뉴 — href가 없으면 안내 문구(예약 페이지 없음)
+// 헤더 메뉴 — section: 메인 페이지의 섹션, page: 다른 페이지, 둘 다 없으면 안내 문구(예약 페이지 없음)
 export const NAV_ITEMS = [
-  { label: '병원소개', href: '#promise' },
-  { label: '의료진', href: '#doctor' },
-  { label: '진료과목', href: '#treatment' },
-  { label: '진료안내', href: '#location' },
+  { label: '병원소개', section: '#promise' },
+  { label: '의료진', section: '#doctor' },
+  { label: '진료과목', page: 'treatment/' },
+  { label: '진료안내', section: '#location' },
   { label: '온라인 예약' },
 ];
 
@@ -15,7 +15,7 @@ export const TREATMENTS = [
   { key: 'conserve', title: '보존치료', desc: '충치, 신경치료처럼 내 치아를 지키는 치료입니다' },
   { key: 'ortho', title: '치아교정', desc: '고르지 않은 치열을 바르게, 투명교정도 가능합니다.' },
   { key: 'aesthetic', title: '심미치료', desc: '미백, 라미네이트로 더 밝고 고른 미소를 만듭니다' },
-  { key: 'implant', title: '임플란트', desc: '빠진 치아를 자연치아처럼 단단하게 되살립니다.' },
+  { key: 'implant', title: '임플란트', desc: '빠진 치아를 자연치아처럼 단단하게 되살립니다.', page: 'treatment/' },
 ];
 
 // tint: 사진 위에 얹는 연두색 막 (웹 / 모바일)

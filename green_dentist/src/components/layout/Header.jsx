@@ -3,13 +3,13 @@ import { Box, ButtonBase, Drawer, IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { COLORS, FONT, MARU, PAGE_PX, CONTENT_MAX_WIDTH } from '../../theme.js';
 import { NAV_ITEMS } from '../../data/content.js';
-import { asset } from '../../utils/asset.js';
+import { asset, pageUrl, sectionUrl } from '../../utils/asset.js';
 
 function Logo({ sx }) {
   return (
     <Box
       component="a"
-      href="#top"
+      href={sectionUrl('#top')}
       aria-label="그린치과의원 홈"
       sx={{ fontFamily: MARU.bold, color: COLORS.ink, textDecoration: 'none', whiteSpace: 'nowrap', lineHeight: 'normal', ...sx }}
     >
@@ -19,8 +19,14 @@ function Logo({ sx }) {
   );
 }
 
+const getHref = (item) => {
+  if (item.section) return sectionUrl(item.section);
+  return item.page ? pageUrl(item.page) : undefined;
+};
+
+// current: 지금 보고 있는 메뉴 이름
 // 웹: 둥근 반투명 바(1440 × 72) / 모바일: 흰 바(50) + 가운데 로고 + 메뉴 버튼
-export default function Header({ onNotice }) {
+export default function Header({ current, onNotice }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -31,7 +37,7 @@ export default function Header({ onNotice }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const linkProps = (item) => (item.href ? { href: item.href } : { onClick: onNotice });
+  const linkProps = (item) => (getHref(item) ? { href: getHref(item) } : { onClick: onNotice });
 
   return (
     <Box component="header" sx={{ position: 'fixed', zIndex: 20, top: { xs: 0, md: 16, lg: 27, xl: 34 }, left: 0, right: 0, px: { xs: 0, md: PAGE_PX.md, lg: PAGE_PX.lg, xl: PAGE_PX.xl }, pointerEvents: 'none' }}>
@@ -72,13 +78,15 @@ export default function Header({ onNotice }) {
               key={item.label}
               disableRipple
               {...linkProps(item)}
+              aria-current={item.label === current ? 'page' : undefined}
               sx={{
                 width: { md: 84, lg: 101, xl: 126 },
                 height: { md: 36, lg: 37, xl: 46 },
                 borderRadius: '61px',
                 fontFamily: FONT,
                 fontSize: { md: 15, xl: 18 },
-                color: COLORS.gnb,
+                color: item.label === current ? COLORS.olive : COLORS.gnb,
+                fontWeight: item.label === current ? 500 : 400,
                 '&:hover, &.Mui-focusVisible': { bgcolor: COLORS.green, color: COLORS.cream, fontWeight: 600 },
               }}
             >
@@ -131,12 +139,12 @@ export default function Header({ onNotice }) {
             {NAV_ITEMS.map((item) => (
               <ButtonBase
                 key={item.label}
-                href={item.href}
+                href={getHref(item)}
                 onClick={() => {
                   setOpen(false);
-                  if (!item.href) onNotice();
+                  if (!getHref(item)) onNotice();
                 }}
-                sx={{ justifyContent: 'flex-start', py: '14px', fontFamily: FONT, fontSize: 18, fontWeight: 500, color: COLORS.gnb, borderBottom: '1px solid rgba(85, 86, 78, 0.14)' }}
+                sx={{ justifyContent: 'flex-start', py: '14px', fontFamily: FONT, fontSize: 18, fontWeight: 500, color: item.label === current ? COLORS.olive : COLORS.gnb, borderBottom: '1px solid rgba(85, 86, 78, 0.14)' }}
               >
                 {item.label}
               </ButtonBase>

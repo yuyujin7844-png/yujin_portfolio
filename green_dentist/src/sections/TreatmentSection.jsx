@@ -2,10 +2,17 @@ import { Box, Typography } from '@mui/material';
 import SectionTitle from '../components/ui/SectionTitle.jsx';
 import { COLORS, MARU } from '../theme.js';
 import { TREATMENTS } from '../data/content.js';
-import { asset } from '../utils/asset.js';
+import useMarquee from '../hooks/useMarquee.js';
+import { asset, pageUrl } from '../utils/asset.js';
+import { textShade } from '../utils/shade.js';
 
-// 진료 과목 — 웹은 화면 폭을 꽉 채운 5열 / 모바일·태블릿은 가로 스크롤
+// 글자 뒤 그라데이션
+const TEXT_SHADE = textShade('59, 48, 39');
+
+// 진료 과목 — 웹은 화면 폭을 꽉 채운 5열 / 모바일·태블릿은 멈추지 않고 가로로 흐름
 export default function TreatmentSection() {
+  const trackRef = useMarquee(TREATMENTS.length);
+
   return (
     <Box
       component="section"
@@ -44,24 +51,27 @@ export default function TreatmentSection() {
         />
         <Box
           component="ul"
-          tabIndex={-1}
+          ref={trackRef}
+          aria-label="진료 과목"
           sx={{
             listStyle: 'none',
             m: 0,
             p: 0,
             mt: { xs: '159px', md: '80px', lg: '136px', xl: '209px' },
             display: 'grid',
-            gridTemplateColumns: { xs: 'repeat(5, 276px)', md: 'repeat(5, 300px)', lg: 'repeat(5, minmax(0, 1fr))' },
+            gridTemplateColumns: { xs: 'repeat(10, 276px)', md: 'repeat(10, 300px)', lg: 'repeat(5, minmax(0, 1fr))' },
             overflowX: { xs: 'auto', lg: 'visible' },
-            scrollSnapType: { xs: 'x mandatory', lg: 'none' },
+            position: 'relative',
+            userSelect: 'none',
             scrollbarWidth: 'none',
             '&::-webkit-scrollbar': { display: 'none' },
           }}
         >
-          {TREATMENTS.map((item, i) => (
-            <Box component="li" key={item.key} sx={{ position: 'relative', overflow: 'hidden', aspectRatio: { xs: '276 / 346.67', md: '384 / 481' }, scrollSnapAlign: 'start' }}>
-              <Box component="img" src={asset(`img/treat-${item.key}.webp`)} alt={`${item.title} 진료 모습`} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              <Box sx={{ position: 'absolute', inset: '74.65% 0 0 0', background: 'linear-gradient(180deg, rgba(194,165,140,0) -4.44%, #3B3027 100%)' }} />
+          {/* 뒤쪽 한 벌은 끊김 없이 이어 보이게 하는 복사본 (노트북·웹에서는 숨김) */}
+          {[...TREATMENTS, ...TREATMENTS].map((item, i) => (
+            <Box component="li" key={`${item.key}-${i}`} aria-hidden={i >= TREATMENTS.length} sx={{ display: { lg: i < TREATMENTS.length ? 'block' : 'none' }, position: 'relative', overflow: 'hidden', aspectRatio: { xs: '276 / 346.67', md: '384 / 481' } }}>
+              <Box component="img" src={asset(`img/treat-${item.key}.webp`)} alt={`${item.title} 진료 모습`} draggable={false} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Box sx={{ position: 'absolute', inset: '50% 0 0 0', background: TEXT_SHADE }} />
               <Box
                 sx={{
                   position: 'absolute',
@@ -73,7 +83,14 @@ export default function TreatmentSection() {
                 }}
               >
                 <Typography component="h3" sx={{ fontSize: { xs: 18.48, md: 20, lg: 17, xl: 20 }, fontWeight: 600 }}>
-                  {item.title}
+                  {item.page ? (
+                    // ::after로 카드 전체를 누를 수 있게 넓힌다
+                    <Box component="a" href={pageUrl(item.page)} tabIndex={i < TREATMENTS.length ? 0 : -1} draggable={false} sx={{ color: 'inherit', textDecoration: 'none', '&::after': { content: '""', position: 'absolute', inset: '-400px -100px -100px' } }}>
+                      {item.title}
+                    </Box>
+                  ) : (
+                    item.title
+                  )}
                 </Typography>
                 <Typography sx={{ mt: '4px', fontSize: { xs: 12, md: 14, lg: 12, xl: 14 }, letterSpacing: { lg: '-0.02em', xl: 0 } }}>{item.desc}</Typography>
               </Box>

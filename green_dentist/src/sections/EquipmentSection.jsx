@@ -2,23 +2,23 @@ import { Box, Typography } from '@mui/material';
 import Container from '../components/ui/Container.jsx';
 import SectionTitle from '../components/ui/SectionTitle.jsx';
 import SliderDots from '../components/ui/SliderDots.jsx';
-import useSlider from '../hooks/useSlider.js';
+import useSlider, { LOOP_COPIES } from '../hooks/useSlider.js';
 import { COLORS, MARU } from '../theme.js';
 import { MACHINES } from '../data/content.js';
 import { asset } from '../utils/asset.js';
 
 // 웹: 사진(529) + 설명 패널(898)이 한 장 / 모바일: 사진 위에 이름만 얹은 212 × 270 카드
-function MachineCard({ item }) {
+function MachineCard({ item, copy }) {
   return (
     <Box
       component="li"
+      aria-hidden={copy}
       sx={{ position: 'relative', flex: { xs: '0 0 212px', md: '0 0 100%' }, height: { xs: 270, md: 420, lg: 541, xl: 674 }, display: 'flex', gap: { md: '10px', xl: '13px' }, scrollSnapAlign: 'start' }}
     >
       <Box
         component="img"
         src={asset(`img/machine-${item.key}.webp`)}
         alt={item.title}
-        loading="lazy"
         draggable={false}
         sx={{ flexShrink: 0, width: { xs: '100%', md: '36.7%' }, height: '100%', objectFit: 'cover', borderRadius: { xs: '4px', md: '8px', xl: '10px' } }}
       />
@@ -63,7 +63,7 @@ function MachineCard({ item }) {
 }
 
 export default function EquipmentSection() {
-  const { trackRef, index, goTo } = useSlider();
+  const { trackRef, index, goTo } = useSlider({ loop: MACHINES.length });
 
   return (
     <Box
@@ -99,9 +99,10 @@ export default function EquipmentSection() {
             '&:focus-visible': { outline: `2px solid ${COLORS.green}`, outlineOffset: 4 },
           }}
         >
-          {MACHINES.map((item) => (
-            <MachineCard key={item.key} item={item} />
-          ))}
+          {/* 1 → 2 → 3 → 1로 이어 보이도록 같은 카드를 여러 벌 그린다 */}
+          {Array.from({ length: LOOP_COPIES }, (_, set) =>
+            MACHINES.map((item) => <MachineCard key={`${item.key}-${set}`} item={item} copy={set > 0} />)
+          )}
         </Box>
         <SliderDots labels={MACHINES.map((item) => item.title)} index={index} onSelect={goTo} sx={{ display: { xs: 'none', md: 'flex' }, mt: { md: '30px', lg: '36px', xl: '57px' } }} />
       </Container>

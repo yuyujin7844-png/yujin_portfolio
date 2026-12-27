@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+import { keyframes } from '@emotion/react';
 import { Box, Button, Typography } from '@mui/material';
 import { COLORS, CONTENT_MAX_WIDTH, MARU, PAGE_PX } from '../theme.js';
 import { asset } from '../utils/asset.js';
@@ -5,8 +7,29 @@ import { asset } from '../utils/asset.js';
 // 노트북: 화면 높이에 맞추되 웹의 80%(840px)까지. 좁은 화면은 사진이 모자라지 않게 폭으로도 제한
 const LAPTOP_HEIGHT = 'clamp(620px, 100vh, min(840px, max(62vw, 680px)))';
 
+const veilIn = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } });
+const lineUp = keyframes({ from: { opacity: 0, transform: 'translateY(18px)' }, to: { opacity: 1, transform: 'none' } });
+
+// 모바일 등장 효과: 사진만 보임 → 갈색 막이 천천히 덮임 → 글이 한 줄씩 떠오름
+// (막이 다 덮이기 전에 첫 줄이 시작되어 끊김 없이 이어진다)
+const mobileReveal = (ready, name, duration, delay) => ({
+  opacity: { xs: 0, md: 1 },
+  animation: { xs: ready ? `${name} ${duration}s cubic-bezier(0.33, 0, 0.2, 1) ${delay}s forwards` : 'none', md: 'none' },
+  '@media (prefers-reduced-motion: reduce)': { opacity: 1, animation: 'none' },
+});
+
 // 히어로 — 웹 1920 × 1050 (왼쪽 안내 카드) / 모바일 360 × 733 (가운데 문구)
 export default function HeroSection({ onReserve }) {
+  const mobileImageRef = useRef(null);
+  const [ready, setReady] = useState(false);
+
+  // 사진이 보인 다음에 효과를 시작한다 (이미 캐시에 있거나 오래 걸리면 바로 시작)
+  useEffect(() => {
+    if (mobileImageRef.current.complete) setReady(true);
+    const timer = setTimeout(() => setReady(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
   const button = {
     height: { md: 44, xl: 54 },
     px: 0,
@@ -22,7 +45,7 @@ export default function HeroSection({ onReserve }) {
         component="img"
         src={asset('img/hero.webp')}
         alt="거울 앞에서 함께 양치하는 엄마와 아이"
-        fetchPriority="high"
+        fetchpriority="high"
         sx={{
           display: { xs: 'none', md: 'block' },
           position: 'absolute',
@@ -39,12 +62,14 @@ export default function HeroSection({ onReserve }) {
       {/* 모바일: 시안 배치(679.84 × 843.83)를 유지하며 화면이 넓어지면 함께 커진다 */}
       <Box
         component="img"
+        ref={mobileImageRef}
+        onLoad={() => setReady(true)}
         src={asset('img/m-hero.webp')}
         alt="거울 앞에서 함께 양치하는 엄마와 아이"
-        fetchPriority="high"
+        fetchpriority="high"
         sx={{ display: { md: 'none' }, position: 'absolute', left: '50%', top: -34, width: 'max(680px, 151vw)', maxWidth: 'none', height: 'auto', transform: 'translateX(-66.7%)' }}
       />
-      <Box sx={{ display: { md: 'none' }, position: 'absolute', inset: 0, bgcolor: COLORS.mobileVeil }} />
+      <Box sx={{ display: { md: 'none' }, position: 'absolute', inset: 0, bgcolor: COLORS.mobileVeil, ...mobileReveal(ready, veilIn, 2, 0.6) }} />
 
       <Box
         sx={{
@@ -74,10 +99,10 @@ export default function HeroSection({ onReserve }) {
             bgcolor: { md: COLORS.heroCard },
           }}
         >
-          <Typography sx={{ height: { xs: 28, xl: 35 }, fontFamily: MARU.semiBold, fontSize: { xs: 16, md: 13, xl: 16 }, color: { xs: COLORS.oliveDark, md: COLORS.olive }, lineHeight: 'normal' }}>
+          <Typography sx={{ ...mobileReveal(ready, lineUp, 1.2, 1.7), height: { xs: 28, xl: 35 }, fontFamily: MARU.semiBold, fontSize: { xs: 16, md: 13, xl: 16 }, color: { xs: COLORS.oliveDark, md: COLORS.olive }, lineHeight: 'normal' }}>
             GREEN DENTAL CLINIC
           </Typography>
-          <Typography component="h1" sx={{ fontSize: { xs: 22, md: 32, lg: 35, xl: 44 }, fontWeight: 500, color: { xs: '#EAEAEA', md: COLORS.ink }, whiteSpace: 'nowrap' }}>
+          <Typography component="h1" sx={{ ...mobileReveal(ready, lineUp, 1.2, 2.4), fontSize: { xs: 22, md: 32, lg: 35, xl: 44 }, fontWeight: 500, color: { xs: '#EAEAEA', md: COLORS.ink }, whiteSpace: 'nowrap' }}>
             편안하고 신뢰를 주는 치과
           </Typography>
           <Typography sx={{ display: { xs: 'none', md: 'block' }, mt: { md: '40px', lg: '48px', xl: '63px' }, fontSize: { md: 15, lg: 16, xl: 20 }, letterSpacing: { md: '-0.02em', xl: 0 }, color: COLORS.heroDesc, lineHeight: 1.5, whiteSpace: 'nowrap' }}>

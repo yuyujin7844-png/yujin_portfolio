@@ -91,7 +91,7 @@ export default function LocationSection() {
 
           <Box sx={{ display: 'flex' }}>
             <InfoLabel>진료시간</InfoLabel>
-            <Box component="dd" sx={{ m: 0, fontSize: { xs: 10, md: 16, xl: 20 }, color: COLORS.text, whiteSpace: 'nowrap' }}>
+            <Box component="dd" sx={{ m: 0, fontSize: { xs: 11, md: 16, xl: 20 }, color: COLORS.text, whiteSpace: 'nowrap' }}>
               {HOURS.map((row) => (
                 <Box key={row.day} sx={{ display: 'flex', height: { xs: 17.3, md: 32, xl: 40.5 }, lineHeight: { xs: '14px', md: '24px' } }}>
                   {/* 글자 수가 달라도 요일 폭을 같게 맞춤 */}
@@ -103,7 +103,7 @@ export default function LocationSection() {
                   {row.time}
                 </Box>
               ))}
-              <Typography sx={{ mt: { xs: 0, md: '2px', xl: '-7px' }, fontSize: { xs: 8, md: 13, xl: 16 }, fontWeight: 500, color: COLORS.notice }}>일요일 · 공휴일 휴진</Typography>
+              <Typography sx={{ mt: { xs: 0, md: '2px', xl: '-7px' }, fontSize: { xs: 10, md: 13, xl: 16 }, fontWeight: 500, color: COLORS.notice }}>일요일 · 공휴일 휴진</Typography>
             </Box>
           </Box>
         </Box>

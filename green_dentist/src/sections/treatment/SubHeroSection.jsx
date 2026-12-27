@@ -22,7 +22,7 @@ function TreatmentTab({ tab, onNotice }) {
         height: TAB_SIZE,
         borderRadius: '50%',
         fontFamily: FONT,
-        fontSize: { xs: 10, md: 13, lg: 14, xl: active ? 17.6 : 16 },
+        fontSize: { xs: 11, md: 13, lg: 14, xl: active ? 17.6 : 16 },
         fontWeight: active ? 500 : 400,
         color: active ? COLORS.cream : COLORS.text,
         bgcolor: active ? COLORS.olive : 'rgba(250, 250, 247, 0.3)',

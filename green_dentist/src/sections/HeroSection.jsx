@@ -10,7 +10,7 @@ const LAPTOP_HEIGHT = 'clamp(620px, 100vh, min(840px, max(62vw, 680px)))';
 const veilIn = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } });
 const lineUp = keyframes({ from: { opacity: 0, transform: 'translateY(18px)' }, to: { opacity: 1, transform: 'none' } });
 
-// 모바일 등장 효과: 사진만 보임 → 갈색 막이 천천히 덮임 → 글이 한 줄씩 떠오름
+// 모바일 등장 효과: 사진만 보임 → 갈색 막이 빠르게 덮임 → 글이 한 줄씩 떠오름
 // (막이 다 덮이기 전에 첫 줄이 시작되어 끊김 없이 이어진다)
 const mobileReveal = (ready, name, duration, delay) => ({
   opacity: { xs: 0, md: 1 },
@@ -69,7 +69,7 @@ export default function HeroSection({ onReserve }) {
         fetchpriority="high"
         sx={{ display: { md: 'none' }, position: 'absolute', left: '50%', top: -34, width: 'max(680px, 151vw)', maxWidth: 'none', height: 'auto', transform: 'translateX(-66.7%)' }}
       />
-      <Box sx={{ display: { md: 'none' }, position: 'absolute', inset: 0, bgcolor: COLORS.mobileVeil, ...mobileReveal(ready, veilIn, 2, 0.6) }} />
+      <Box sx={{ display: { md: 'none' }, position: 'absolute', inset: 0, bgcolor: COLORS.mobileVeil, ...mobileReveal(ready, veilIn, 1, 0.3) }} />
 
       <Box
         sx={{
@@ -99,10 +99,10 @@ export default function HeroSection({ onReserve }) {
             bgcolor: { md: COLORS.heroCard },
           }}
         >
-          <Typography sx={{ ...mobileReveal(ready, lineUp, 1.2, 1.7), height: { xs: 28, xl: 35 }, fontFamily: MARU.semiBold, fontSize: { xs: 16, md: 13, xl: 16 }, color: { xs: COLORS.oliveDark, md: COLORS.olive }, lineHeight: 'normal' }}>
+          <Typography sx={{ ...mobileReveal(ready, lineUp, 1, 0.9), height: { xs: 28, xl: 35 }, fontFamily: MARU.semiBold, fontSize: { xs: 16, md: 13, xl: 16 }, color: { xs: COLORS.oliveDark, md: COLORS.olive }, lineHeight: 'normal' }}>
             GREEN DENTAL CLINIC
           </Typography>
-          <Typography component="h1" sx={{ ...mobileReveal(ready, lineUp, 1.2, 2.4), fontSize: { xs: 22, md: 32, lg: 35, xl: 44 }, fontWeight: 500, color: { xs: '#EAEAEA', md: COLORS.ink }, whiteSpace: 'nowrap' }}>
+          <Typography component="h1" sx={{ ...mobileReveal(ready, lineUp, 1, 1.4), fontSize: { xs: 22, md: 32, lg: 35, xl: 44 }, fontWeight: 500, color: { xs: '#EAEAEA', md: COLORS.ink }, whiteSpace: 'nowrap' }}>
             편안하고 신뢰를 주는 치과
           </Typography>
           <Typography sx={{ display: { xs: 'none', md: 'block' }, mt: { md: '40px', lg: '48px', xl: '63px' }, fontSize: { md: 15, lg: 16, xl: 20 }, letterSpacing: { md: '-0.02em', xl: 0 }, color: COLORS.heroDesc, lineHeight: 1.5, whiteSpace: 'nowrap' }}>

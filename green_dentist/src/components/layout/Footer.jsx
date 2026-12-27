@@ -4,7 +4,7 @@ import { COLORS, MARU } from '../../theme.js';
 import { SNS } from '../../data/content.js';
 import { asset } from '../../utils/asset.js';
 
-const INFO = ['대표자 김OO | 사업자등록번호 000-00-00000', '서울특별시 OO구 OO로 000, 그린빌딩 3층', 'T. 02-000-0000 | F. 02-000-0001'];
+const INFO = ['대표자 김OO | 사업자등록번호 000-00-00000', '울산광역시 동구 전하로3335 그린센터 5층', 'T. 052-123-1234 | F. 052-000-0001'];
 
 // 웹 364 / 모바일 265 (아래 100px은 고정 메뉴 자리)
 export default function Footer({ onNotice }) {
@@ -50,13 +50,13 @@ export default function Footer({ onNotice }) {
             ))}
           </Box>
 
-          <Box sx={{ color: { xs: '#9C9C9C', md: COLORS.footerText }, fontSize: { xs: 9, md: 13, xl: 16 }, lineHeight: { xs: '13px', md: '22px', xl: '27px' } }}>
+          <Box sx={{ color: { xs: '#9C9C9C', md: COLORS.footerText }, fontSize: { xs: 11, md: 13, xl: 16 }, lineHeight: { xs: '16px', md: '22px', xl: '27px' } }}>
             {INFO.map((line) => (
               <div key={line}>{line}</div>
             ))}
           </Box>
           <Typography
-            sx={{ mt: { xs: '10px', md: '30px', lg: '36px', xl: '45px' }, fontSize: { xs: 8, md: 13, xl: 16 }, color: { xs: '#7F7A7A', md: COLORS.footerText }, lineHeight: 'normal' }}
+            sx={{ mt: { xs: '8px', md: '30px', lg: '36px', xl: '45px' }, fontSize: { xs: 10, md: 13, xl: 16 }, color: { xs: '#7F7A7A', md: COLORS.footerText }, lineHeight: 'normal' }}
           >
             © 2026 GREEN DENTAL CLINIC. All Rights Reserved.
           </Typography>

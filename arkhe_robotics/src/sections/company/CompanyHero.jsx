@@ -8,7 +8,7 @@ function CompanyHero() {
       <img
         src={asset('img/company-hero.webp')}
         alt=""
-        className="absolute left-1/2 top-[221px] h-[295px] w-[max(528px,100%)] max-w-none -translate-x-1/2 object-cover object-bottom md:object-center md:inset-0 md:size-full md:translate-x-0 laptop:object-bottom"
+        className="fade-bottom absolute left-1/2 top-[221px] h-[295px] w-[max(528px,100%)] max-w-none -translate-x-1/2 object-cover object-bottom md:object-center md:inset-0 md:size-full md:translate-x-0 laptop:object-bottom"
       />
 
       <div className="relative px-5 pt-[303px] text-center md:pt-[325px] laptop:pt-[234px]">

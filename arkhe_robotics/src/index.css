@@ -75,6 +75,12 @@
     display: none;
   }
 
+  /* 이미지 아래쪽을 투명하게 — 뒤의 배경색으로 자연스럽게 이어진다 (중간 단계로 경계 없이 완만하게) */
+  .fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, #000 56%, rgb(0 0 0 / 0.74) 66%, rgb(0 0 0 / 0.38) 77%, rgb(0 0 0 / 0.1) 88%, transparent 97%);
+    mask-image: linear-gradient(to bottom, #000 56%, rgb(0 0 0 / 0.74) 66%, rgb(0 0 0 / 0.38) 77%, rgb(0 0 0 / 0.1) 88%, transparent 97%);
+  }
+
   /* 아래에서 부드럽게 올라오며 투명 → 선명해지는 등장 효과. 시작 시점은 --delay, 길이는 --duration
      부모가 data-reveal="wait"이면 play로 바뀔 때까지 숨은 채 기다린다 */
   .reveal {

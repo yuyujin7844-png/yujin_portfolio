@@ -68,6 +68,12 @@ jobs:
           npm install
           npm run build
 
+      - name: Build only
+        working-directory: ./only
+        run: |
+          npm install
+          npm run build
+
       - name: Assemble Pages site
         run: |
           mkdir -p pages-dist
@@ -79,6 +85,7 @@ jobs:
           cp -r Somtoday/dist pages-dist/Somtoday
           cp -r leucos/dist pages-dist/leucos
           cp -r green_dentist/dist pages-dist/green_dentist
+          cp -r only/dist pages-dist/only
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -3,9 +3,9 @@ import Container from '../components/ui/Container.jsx';
 import { COLORS, PAGE_PX } from '../theme.js';
 import { asset } from '../utils/asset.js';
 
-const BUTTON_WIDTH = { xs: 240, lg: 364 };
+const BUTTON_WIDTH = { xs: 209.66, md: 240, lg: 364 };
 
-// 히어로 — 1920 × 1029, 배경 이미지를 2200px로 확대해 오른쪽 제품이 보이도록 배치
+// 히어로 — 웹 1920 × 1029 / 모바일 360 × 635 (텍스트·버튼 가운데 정렬)
 export default function HeroSection() {
   return (
     <Box
@@ -14,7 +14,7 @@ export default function HeroSection() {
       sx={{
         position: 'relative',
         overflow: 'hidden',
-        height: { xs: 640, sm: 720, md: 820, lg: 1029 },
+        height: { xs: 635, md: 820, lg: 1029 },
         bgcolor: '#BFBEB8',
       }}
     >
@@ -27,30 +27,32 @@ export default function HeroSection() {
           position: 'absolute',
           maxWidth: 'none',
           objectFit: 'cover',
-          // 모바일·태블릿: 꽉 채우고 제품 쪽(오른쪽)을 보여준다
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectPosition: { xs: '78% 50%', md: '90% 50%' },
+          // 모바일: 피그마 배치 (1158 × 646, 위로 11px). 넓은 화면에서도 오른쪽이 비지 않게 max로 제한
+          top: { xs: -11, md: 0 },
+          left: { xs: 'max(calc(50% - 886px), calc(100% - 1158px))', md: 0 },
+          width: { xs: 1158, md: '100%' },
+          height: { xs: 646, md: '100%' },
+          // 태블릿: 꽉 채우고 제품 쪽(오른쪽)을 보여준다
+          objectPosition: { md: '90% 50%' },
           // 데스크톱: 피그마 배치 그대로 (높이 1228 = 히어로의 119.36%, 위로 99px, 오른쪽 끝 기준)
           // 높이 기준으로 맞춰야 1920보다 좁은 화면에서도 히어로를 꽉 채운다
           '@media (min-width: 1200px)': {
-            inset: 'auto',
             top: '-9.62%',
+            left: 'auto',
             right: '-1.4%',
             width: 'auto',
             height: '119.36%',
           },
         }}
       />
-      {/* 모바일·태블릿에서 텍스트 가독성을 위한 옅은 그라데이션 */}
+      {/* 모바일(시안): 가운데가 밝은 베일 / 태블릿: 왼쪽 텍스트 가독성용 그라데이션 */}
       <Box
         sx={{
           display: { xl: 'none' },
           position: 'absolute',
           inset: 0,
           background: {
-            xs: 'linear-gradient(180deg, rgba(242,244,241,.85) 0%, rgba(242,244,241,.55) 45%, rgba(242,244,241,0) 70%)',
+            xs: `linear-gradient(180deg, rgba(189,189,180,0) 69px, ${COLORS.heroVeil} 362px, rgba(189,189,180,0) 655px)`,
             md: 'linear-gradient(90deg, rgba(242,244,241,.8) 0%, rgba(242,244,241,.5) 45%, rgba(242,244,241,0) 70%)',
           },
         }}
@@ -63,23 +65,26 @@ export default function HeroSection() {
             // Container의 좌우 패딩(PAGE_PX)만큼 들여서 콘텐츠 시작선(1920 기준 240px)에 맞춤
             left: PAGE_PX,
             right: PAGE_PX,
-            top: { xs: 120, sm: 150, md: 260, lg: 383 },
+            top: { xs: 312, md: 260, lg: 383 },
+            textAlign: { xs: 'center', md: 'left' },
           }}
         >
           <Box>
             <Typography
               component="h1"
-              sx={{ fontWeight: 500, fontSize: { xs: 30, sm: 38, lg: 48 }, color: COLORS.ink, lineHeight: 'normal' }}
+              sx={{ fontWeight: 500, fontSize: { xs: 'min(26px, 7.2vw)', md: 38, lg: 48 }, color: COLORS.ink, lineHeight: 'normal' }}
             >
               A quiet day for your skin.
             </Typography>
             <Typography
               sx={{
                 mt: { xs: '12px', lg: '27px' },
+                // 모바일은 좌우 여백(20px)보다 넓은 한 줄 문구
+                mx: { xs: '-20px', md: 0 },
                 fontWeight: 300,
-                fontSize: { xs: 17, sm: 20, lg: 24 },
+                fontSize: { xs: 'min(18px, 5vw)', md: 20, lg: 24 },
                 color: COLORS.text,
-                lineHeight: 1.5,
+                lineHeight: { xs: 'normal', md: 1.5 },
               }}
             >
               호주 티트리 잎 오일로 완성한 세 단계 진정 루틴
@@ -104,12 +109,17 @@ export default function HeroSection() {
           <Button
             href="#line"
             sx={{
-              mt: { xs: '32px', md: 0 },
+              // 모바일 버튼 위치: 히어로 위에서 534px
+              position: { xs: 'absolute', md: 'static' },
+              top: 222,
+              left: { xs: '50%', md: 'auto' },
+              transform: { xs: 'translateX(-50%)', md: 'none' },
               width: BUTTON_WIDTH,
-              height: { xs: 54, lg: 69 },
+              height: { xs: 39.74, md: 54, lg: 69 },
+              p: 0,
               bgcolor: COLORS.black,
               color: COLORS.cream,
-              fontSize: { xs: 18, lg: 26 },
+              fontSize: { xs: 15, md: 18, lg: 26 },
               fontWeight: 500,
               borderRadius: 0,
               transition: 'background-color .25s, color .25s',

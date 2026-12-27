@@ -7,6 +7,7 @@ import { won } from '../../data/content.js';
 import { asset } from '../../utils/asset.js';
 
 // 수딩 라인 상품 카드 — 337 × 552 (이미지 337 × 448 + 텍스트 영역)
+// 모바일은 220.8 × 361.7, 테두리 없음
 export default function ProductCard({ product }) {
   const [liked, setLiked] = useState(Boolean(product.liked));
 
@@ -16,7 +17,7 @@ export default function ProductCard({ product }) {
       sx={{
         position: 'relative',
         bgcolor: COLORS.white,
-        border: `0.6px solid ${COLORS.line}`,
+        border: { xs: 0, md: `0.6px solid ${COLORS.line}` },
         transition: 'box-shadow .3s, transform .3s',
         '&:hover': { boxShadow: '0 10px 24px rgba(36, 54, 44, 0.12)', transform: 'translateY(-4px)' },
       }}
@@ -33,18 +34,19 @@ export default function ProductCard({ product }) {
         liked={liked}
         onToggle={() => setLiked((v) => !v)}
         label={product.nameKo}
-        sx={{ top: 23, right: 21 }}
+        size={{ xs: 22.28, md: 34 }}
+        sx={{ top: { xs: 15, md: 23 }, right: { xs: 10, md: 21 } }}
       />
 
-      <Box sx={{ px: '18px', pt: '18px', pb: '15px', lineHeight: 'normal' }}>
-        <Typography component="h3" sx={{ fontSize: { xs: 16, lg: 18 }, fontWeight: 500, color: COLORS.text, lineHeight: 'normal' }}>
+      <Box sx={{ px: { xs: '12px', md: '18px' }, pt: { xs: '12px', md: '18px' }, pb: { xs: '6px', md: '15px' }, lineHeight: 'normal' }}>
+        <Typography component="h3" sx={{ fontSize: { xs: 14, md: 16, lg: 18 }, fontWeight: 500, color: COLORS.text, lineHeight: 'normal' }}>
           {product.name}
         </Typography>
-        <Box sx={{ mt: '5px', display: 'flex', gap: '10px', fontSize: 14, color: COLORS.textSub }}>
+        <Box sx={{ mt: { xs: '1px', md: '5px' }, display: 'flex', gap: { xs: '8px', md: '10px' }, fontSize: { xs: 12, md: 14 }, color: product.volumeColor ?? COLORS.textSub }}>
           <span>{product.nameKo}</span>
           <span>{product.volume}</span>
         </Box>
-        <Typography sx={{ mt: '4px', textAlign: 'right', fontSize: 20, fontWeight: 500, color: COLORS.red, lineHeight: 'normal' }}>
+        <Typography sx={{ mt: { xs: '-1px', md: '4px' }, textAlign: 'right', fontSize: { xs: 16, md: 18, lg: 20 }, fontWeight: 500, color: COLORS.red, lineHeight: 'normal' }}>
           {won(product.price)}
         </Typography>
       </Box>

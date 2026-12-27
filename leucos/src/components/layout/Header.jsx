@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Box, Drawer, IconButton, Link } from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import Container from '../ui/Container.jsx';
 import { COLORS, FONT, HEADER_HEIGHT } from '../../theme.js';
@@ -13,7 +12,8 @@ const ICONS = [
   { key: 'cart', label: '장바구니', src: 'ic/ic-shop.svg', w: 23, h: 24 },
 ];
 
-// 상단 고정 헤더 (높이 90, 반투명 배경) — md 미만에서는 햄버거 메뉴
+// 상단 고정 헤더 (높이 90, 반투명 배경) 
+// 모바일(~768): 높이 69, 가운데 로고 + 오른쪽 메뉴 버튼. 검색·로그인·장바구니는 메뉴 안으로 이동
 export default function Header() {
   const [open, setOpen] = useState(false);
 
@@ -32,21 +32,30 @@ export default function Header() {
       }}
     >
       <Container sx={{ height: '100%', display: 'flex', alignItems: 'center' }}>
-        <Link href="#top" aria-label="LEUCOS 홈" sx={{ display: 'block', flexShrink: 0 }}>
+        <Link href="#top" aria-label="LEUCOS 홈" sx={{
+            display: 'block',
+            flexShrink: 0,
+            // 모바일: 화면 가운데 고정
+            position: { xs: 'absolute', md: 'static' },
+            left: '50%',
+            top: '50%',
+            transform: { xs: 'translate(-50%, -50%)', md: 'none' },
+          }}
+        >
           <Box
             component="img"
             src={asset('ic/logo.svg')}
             alt="LEUCOS"
             width={176.156}
             height={29.6905}
-            sx={{ width: { xs: 130, md: 176.156 }, height: 'auto' }}
+            sx={{ width: { xs: 81, md: 150, lg: 176.156 }, height: 'auto' }}
           />
         </Link>
 
         {/* GNB — 피그마: 로고 오른쪽 133px, 간격 34px */}
         <Box
           component="nav"
-          sx={{ display: { xs: 'none', md: 'flex' }, gap: '34px', ml: { md: '64px', lg: '133px' } }}
+          sx={{ display: { xs: 'none', md: 'flex' }, gap: { md: '22px', lg: '34px' }, ml: { md: '40px', lg: '133px' } }}
         >
           {NAV_ITEMS.map((item) => (
             <Link
@@ -55,7 +64,7 @@ export default function Header() {
               underline="none"
               sx={{
                 fontFamily: FONT,
-                fontSize: 18,
+                fontSize: { md: 16, lg: 18 },
                 color: COLORS.gnb,
                 transition: 'color .2s',
                 '&:hover': { color: COLORS.green },
@@ -66,13 +75,13 @@ export default function Header() {
           ))}
         </Box>
 
-        <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: { xs: '14px', md: '26px' } }}>
+        <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: { md: '18px', lg: '26px' } }}>
           {ICONS.map((icon) => (
             <Link
               key={icon.key}
               href="#"
               aria-label={icon.label}
-              sx={{ width: 24, height: 24, display: 'grid', placeItems: 'center' }}
+              sx={{ width: 24, height: 24, display: { xs: 'none', md: 'grid' }, placeItems: 'center' }}
             >
               <Box component="img" src={asset(icon.src)} alt="" width={icon.w} height={icon.h} />
             </Link>
@@ -80,9 +89,9 @@ export default function Header() {
           <IconButton
             aria-label="메뉴 열기"
             onClick={() => setOpen(true)}
-            sx={{ display: { md: 'none' }, color: COLORS.gnb, mr: '-8px' }}
+            sx={{ display: { md: 'none' }, p: 0, mr: '-6px' }}
           >
-            <MenuIcon />
+            <Box component="img" src={asset('ic/menu.svg')} alt="" width={36} height={36} />
           </IconButton>
         </Box>
       </Container>
@@ -105,6 +114,19 @@ export default function Header() {
                 sx={{ fontSize: 20, fontWeight: 500, color: COLORS.green }}
               >
                 {item.label}
+              </Link>
+            ))}
+          </Box>
+          <Box sx={{ display: 'flex', gap: '24px', mt: '40px', pt: '24px', borderTop: `1px solid ${COLORS.line}` }}>
+            {ICONS.map((icon) => (
+              <Link
+                key={icon.key}
+                href="#"
+                aria-label={icon.label}
+                onClick={() => setOpen(false)}
+                sx={{ width: 24, height: 24, display: 'grid', placeItems: 'center' }}
+              >
+                <Box component="img" src={asset(icon.src)} alt="" width={icon.w} height={icon.h} />
               </Link>
             ))}
           </Box>

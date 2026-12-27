@@ -28,6 +28,7 @@ export const COLORS = {
   footerBar: '#101613',
   copyright: '#C4C4C4',
   notice: '#BEBBBB',
+  heroVeil: 'rgba(189, 189, 180, 0.53)', // 모바일 히어로 가운데 베일
 };
 
 export const FONT = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
@@ -35,9 +36,14 @@ export const FONT = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD 
 // ── 레이아웃 토큰 — 1920 기준, 좌우 마진 240 / 콘텐츠 1440 ────────
 export const CONTENT_MAX_WIDTH = 1440;
 export const PAGE_PX = { xs: '20px', md: '40px' };
-export const HEADER_HEIGHT = { xs: 64, md: 90 };
+export const HEADER_HEIGHT = { xs: 69, md: 90 };
+
+// ── 브레이크포인트 ─────────────────────────────────────────────
+// xs(0~768): 모바일 시안(360 기준) / md(769~1199): 태블릿 / lg(1200~): 웹 시안(1920 기준)
+const BREAKPOINTS = { xs: 0, sm: 600, md: 769, lg: 1200, xl: 1536 };
 
 const theme = createTheme({
+  breakpoints: { values: BREAKPOINTS },
   palette: {
     mode: 'light',
     primary: { main: COLORS.green, contrastText: COLORS.white },
@@ -61,7 +67,10 @@ const theme = createTheme({
         body: { backgroundColor: COLORS.white, color: COLORS.text, wordBreak: 'keep-all' },
         img: { display: 'block' },
         // 고정 헤더에 가려지지 않도록 앵커 이동 시 여백
-        '[id]': { scrollMarginTop: 90 },
+        '[id]': { scrollMarginTop: HEADER_HEIGHT.md },
+        [`@media (max-width: ${BREAKPOINTS.md - 0.05}px)`]: {
+          '[id]': { scrollMarginTop: HEADER_HEIGHT.xs },
+        },
       },
     },
   },

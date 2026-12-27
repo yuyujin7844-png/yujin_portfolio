@@ -55,13 +55,23 @@ function StoryCard({ story, active, onActivate }) {
       sx={{
         position: 'relative',
         overflow: 'hidden',
-        aspectRatio: `${STORY_CARD.width} / ${STORY_CARD.height}`,
+        aspectRatio: { xs: '120 / 155', md: `${STORY_CARD.width} / ${STORY_CARD.height}` },
         cursor: 'pointer',
         outline: 'none',
         '&:focus-visible': { outline: `2px solid ${COLORS.green}`, outlineOffset: 2 },
       }}
     >
       <StoryImage image={story.image} />
+
+      {/* 모바일: 가운데 음영 */}
+      <Box
+        sx={{
+          display: { md: 'none' },
+          position: 'absolute',
+          inset: 0,
+          background: `linear-gradient(180deg, rgba(65,76,64,0) 0%, ${story.shadeMobile} 50%, rgba(65,76,64,0) 100%)`,
+        }}
+      />
 
       {story.bottomShade && (
         <Box
@@ -76,6 +86,24 @@ function StoryCard({ story, active, onActivate }) {
         />
       )}
 
+      {/* 모바일: 제목 + 문구를 항상 표시 (탭 동작 없음) */}
+      <Box
+        sx={{
+          display: { md: 'none' },
+          position: 'absolute',
+          insetInline: 0,
+          top: '42%',
+          px: '4px',
+          textAlign: 'center',
+          color: COLORS.white,
+        }}
+      >
+        <Typography sx={{ fontSize: 'clamp(16px, 3.6vw, 25px)', lineHeight: 'normal' }}>{story.title}</Typography>
+        <Typography sx={{ mt: '4px', fontSize: 'clamp(12px, 2.4vw, 17px)', lineHeight: 1.4, whiteSpace: 'pre-line' }}>
+          {story.descMobile}
+        </Typography>
+      </Box>
+
       {/* 기본 상태: 원형 배지 */}
       <Box
         sx={{
@@ -85,7 +113,7 @@ function StoryCard({ story, active, onActivate }) {
           width: 104,
           height: 104,
           transform: 'translate(-50%, -50%)',
-          display: 'grid',
+          display: { xs: 'none', md: 'grid' },
           placeItems: 'center',
           backgroundImage: `url(${asset(story.badge)})`,
           backgroundSize: '100% 100%',
@@ -102,9 +130,10 @@ function StoryCard({ story, active, onActivate }) {
           position: 'absolute',
           inset: 0,
           bgcolor: COLORS.overlay,
-          display: 'flex',
+          display: { xs: 'none', md: 'flex' },
           flexDirection: 'column',
           alignItems: 'center',
+          textAlign: 'center',
           justifyContent: 'center',
           gap: '8px',
           color: '#EEEEEE',
@@ -113,7 +142,7 @@ function StoryCard({ story, active, onActivate }) {
         }}
       >
         <Typography sx={{ fontSize: 28, fontWeight: 500, lineHeight: 'normal' }}>{story.title}</Typography>
-        <Typography sx={{ fontSize: 18, lineHeight: 'normal' }}>{story.desc}</Typography>
+        <Typography sx={{ fontSize: { md: 16, lg: 18 }, lineHeight: 'normal' }}>{story.desc}</Typography>
       </Box>
     </Box>
   );
@@ -124,37 +153,33 @@ export default function StorySection() {
   const [active, setActive] = useState('gentle');
 
   return (
-    <Box component="section" id="story" sx={{ pt: { xs: '96px', md: '160px', lg: '235px' } }}>
+    <Box component="section" id="story" sx={{ pt: { xs: '98px', md: '160px', lg: '235px' } }}>
       <Container>
         <Box sx={{ textAlign: 'center' }}>
           <Typography
             component="h2"
-            sx={{ fontSize: { xs: 34, lg: 46 }, fontWeight: 500, color: COLORS.green, lineHeight: 'normal' }}
+            sx={{ fontSize: { xs: 20, md: 38, lg: 46 }, fontWeight: 500, color: COLORS.green, lineHeight: 'normal' }}
           >
             OUR STORY
           </Typography>
-          <Box sx={{ mt: { xs: '32px', lg: '71px' }, color: COLORS.story, fontSize: { xs: 15, md: 16 }, lineHeight: 'normal' }}>
-            <Typography sx={{ font: 'inherit', letterSpacing: '0.8px' }}>
-              티트리의 학명 Melaleuca는 &apos;검다&apos;와 &apos;희다&apos;라는 뜻의 그리스어에서 왔습니다.
+          <Box sx={{ mt: { xs: '20px', md: '40px', lg: '71px' }, color: COLORS.story, fontSize: { xs: 14, md: 16 }, lineHeight: { xs: 1.5, md: 'normal' }, wordBreak: { xs: 'normal', sm: 'keep-all' } }}>
+            <Typography sx={{ font: 'inherit', display: { xs: 'inline', md: 'block' }, letterSpacing: { xs: '-0.03em', md: '0.8px' } }}>
+              티트리의 학명 Melaleuca는 &apos;검다&apos;와 &apos;희다&apos;라는 뜻의 그리스어에서 왔습니다.{' '}
             </Typography>
-            <Typography sx={{ font: 'inherit', letterSpacing: '-0.8px', mt: '8px' }}>
+            <Typography sx={{ font: 'inherit', display: { xs: 'inline', md: 'block' }, letterSpacing: { xs: '-0.01em', md: '-0.8px' }, mt: '8px' }}>
               겉은 거칠어도 속은 희고 맑은 나무처럼, LEUCOS는 예민해진 피부 속을 차분하게 돌봅니다.
             </Typography>
           </Box>
         </Box>
 
-        {/* 카드: 데스크톱 3열(간격 19) / 모바일 가로 스크롤 */}
+        {/* 카드: 웹 3열(간격 19) / 모바일은 화면 폭을 꽉 채운 3열(간격 없음) */}
         <Box
           sx={{
-            mt: { xs: '48px', lg: '101px' },
+            mt: { xs: '50px', md: '64px', lg: '101px' },
+            mx: { xs: '-20px', md: 0 },
             display: 'grid',
-            gridTemplateColumns: { xs: 'repeat(3, 78%)', sm: 'repeat(3, 1fr)' },
-            gap: { xs: '12px', lg: '19px' },
-            overflowX: { xs: 'auto', sm: 'visible' },
-            scrollSnapType: 'x mandatory',
-            scrollbarWidth: 'none',
-            '&::-webkit-scrollbar': { display: 'none' },
-            '& > *': { scrollSnapAlign: 'start' },
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: { xs: 0, md: '12px', lg: '19px' },
           }}
         >
           {STORIES.map((story) => (
@@ -168,8 +193,16 @@ export default function StorySection() {
         </Box>
 
         {/* 하단 그라데이션 라인 + 캡션 */}
-        <Box component="img" src={asset('ic/line47.svg')} alt="" width={1438} height={1} sx={{ mt: '15px', width: '100%' }} />
-        <Typography sx={{ mt: '2px', textAlign: 'right', fontSize: 14, color: COLORS.caption, lineHeight: 'normal' }}>
+        <Box component="img" src={asset('ic/line47.svg')} alt="" width={1438} height={1} sx={{ display: { xs: 'none', md: 'block' }, mt: '15px', width: '100%' }} />
+        <Box
+          component="img"
+          src={asset('ic/line47-mobile.svg')}
+          alt=""
+          width={360}
+          height={0.4}
+          sx={{ display: { md: 'none' }, mt: '9px', mx: '-20px', width: 'calc(100% + 40px)', height: '0.4px', maxWidth: 'none' }}
+        />
+        <Typography sx={{ mt: { xs: '5px', md: '2px' }, textAlign: 'right', fontSize: { xs: 12, md: 14 }, color: COLORS.caption, lineHeight: 'normal' }}>
           Black bark, white heart
         </Typography>
       </Container>

@@ -7,12 +7,16 @@ export const NAV_ITEMS = [
 ];
 
 // 브랜드 스토리 카드 (467.6 × 611.8 기준)
+// descMobile: 모바일 시안의 짧은 문구 (줄바꿈 포함)
+// shadeMobile: 모바일 카드 가운데 음영 색
 // image.box: 카드 기준 이미지 박스 위치(px) / flip: 좌우 반전 / rotate: 회전
 export const STORIES = [
   {
     key: 'quiet',
     title: 'Quiet',
     desc: '자극 없이, 고요하게',
+    descMobile: '자극 없이, 조용하게',
+    shadeMobile: 'rgba(65, 76, 64, 0.3)',
     badge: 'ic/ellipse-quiet.svg',
     bottomShade: true,
     image: { src: 'img/quiet.webp', box: { left: -48, top: -96.3, width: 564, height: 755 }, flip: true },
@@ -21,6 +25,8 @@ export const STORIES = [
     key: 'gentle',
     title: 'Gentle',
     desc: '예민한 날에도, 부드럽게',
+    descMobile: '예민한 날에도,\n부드럽게',
+    shadeMobile: 'rgba(65, 76, 64, 0.5)',
     badge: 'ic/ellipse-quiet.svg',
     image: { src: 'img/gentle.webp', box: { left: -135.77, top: -133.62, width: 737.53, height: 987.88 } },
   },
@@ -28,6 +34,8 @@ export const STORIES = [
     key: 'simple',
     title: 'Simple',
     desc: '꼭 필요한 것만, 단순하게',
+    descMobile: '꼭 필요한 것만',
+    shadeMobile: 'rgba(65, 76, 64, 0.3)',
     badge: 'ic/ellipse-simple.svg',
     image: { src: 'img/simple.webp', box: { left: -193.38, top: -2.3, width: 827, height: 617 }, rotate: true },
   },
@@ -45,6 +53,7 @@ export const PRODUCTS = [
     image: 'img/toner.webp',
     crop: { left: -1, top: -4, width: 340, height: 456 },
     liked: true,
+    volumeColor: '#4A4A4A',
   },
   {
     key: 'serum',

@@ -14,6 +14,7 @@ React + MUI + Supabase 실습 프로젝트 모음. 한 저장소 안에 여러 �
 | LEUCOS (`leucos`) | <https://yuyujin7844-png.github.io/yujin_portfolio/leucos/> | 티트리 진정 스킨케어 브랜드 메인 · 세트 구매 페이지 (반응형) |
 | Green Dentist (`green_dentist`) | <https://yuyujin7844-png.github.io/yujin_portfolio/green_dentist/> | 동네 치과 그린치과의원 메인 페이지 (반응형) |
 | ONLY, (`only`) | <https://yuyujin7844-png.github.io/yujin_portfolio/only/> | 무카페인 허브티 브랜드 메인·제품·기프트 페이지 (반응형) |
+| Dear Donut (`dear_dont`) | <https://yuyujin7844-png.github.io/yujin_portfolio/dear_dont/> | 도넛 브랜드 메인·메뉴 소개 페이지 (모바일 전용) |
 
 `main` 브랜치에 push하면 `.github/workflows/deploy.yml`이 각 프로젝트를 빌드해 자동 배포합니다 (약 1~2분 소요).
 
@@ -27,6 +28,7 @@ yujin_portfolio/
 ├── leucos/                   # LEUCOS 스킨케어 브랜드 메인 페이지 (Vite + React + MUI)
 ├── green_dentist/            # 그린치과의원 메인 페이지 (Vite + React + MUI)
 ├── only/                     # ONLY, 허브티 브랜드 메인·제품·기프트 페이지 (Vite + React + MUI)
+├── dear_dont/                # Dear Donut 메인·메뉴 소개 페이지, 모바일 전용 (Vite + React + MUI)
 ├── deploy/index.html         # 배포 시 사이트 루트에 올라가는 랜딩페이지
 └── .github/workflows/
     └── deploy.yml            # GitHub Pages 배포 워크플로

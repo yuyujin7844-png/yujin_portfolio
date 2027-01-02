@@ -68,6 +68,12 @@ jobs:
           npm install
           npm run build
 
+      - name: Build dear_dont
+        working-directory: ./dear_dont
+        run: |
+          npm install
+          npm run build
+
       - name: Assemble Pages site
         run: |
           mkdir -p pages-dist
@@ -79,6 +85,7 @@ jobs:
           cp -r leucos/dist pages-dist/leucos
           cp -r green_dentist/dist pages-dist/green_dentist
           cp -r only/dist pages-dist/only
+          cp -r dear_dont/dist pages-dist/dear_dont
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

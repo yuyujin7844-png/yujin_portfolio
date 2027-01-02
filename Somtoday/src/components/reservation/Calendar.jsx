@@ -7,14 +7,14 @@ import { asset } from '../../utils/asset.js';
 import { WEEKDAYS, buildWeeks, formatMonth, getDayStatus, toKey } from '../../utils/calendar.js';
 
 // 피그마 '달력' (854 폭) — 7열, 열 간격 133px, 행 간격 131px, 선택일은 지름 96 원
-const CIRCLE = { xs: 44, md: 96 };
+const CIRCLE = { xs: 44, tablet: 76, web: 96 };
 
 function DayCell({ date, status, selected, onSelect }) {
   const disabled = status.type !== 'open';
   const numberColor = status.type === 'holiday' ? COLORS.holiday : status.type === 'closed' ? COLORS.disabled : COLORS.body;
 
   return (
-    <Box sx={{ position: 'relative', width: 37, height: { xs: 80, md: 131 }, display: 'flex', justifyContent: 'center' }}>
+    <Box sx={{ position: 'relative', width: 37, height: { xs: 80, tablet: 105, web: 131 }, display: 'flex', justifyContent: 'center' }}>
       <ButtonBase
         disabled={disabled}
         onClick={onSelect}
@@ -22,7 +22,7 @@ function DayCell({ date, status, selected, onSelect }) {
         aria-label={`${date.getMonth() + 1}월 ${date.getDate()}일${status.label ? ` ${status.label}` : ''}`}
         sx={{
           position: 'absolute',
-          top: { xs: -8, md: -34 },
+          top: { xs: -8, tablet: -24, web: -34 },
           width: CIRCLE,
           height: CIRCLE,
           flex: 'none',
@@ -48,7 +48,7 @@ function DayCell({ date, status, selected, onSelect }) {
           sx={{
             fontFamily: FONT_EN,
             fontWeight: selected ? 500 : 400,
-            fontSize: { xs: 17, md: 24 },
+            fontSize: { xs: 17, tablet: 20, web: 24 },
             lineHeight: '28px',
             color: numberColor,
           }}
@@ -59,8 +59,8 @@ function DayCell({ date, status, selected, onSelect }) {
           <Typography
             sx={{
               fontFamily: FONT_KO,
-              fontSize: { xs: 11, md: 20 },
-              lineHeight: { xs: '16px', md: '29px' },
+              fontSize: { xs: 11, tablet: 16, web: 20 },
+              lineHeight: { xs: '16px', tablet: '23px', web: '29px' },
               color: status.type === 'holiday' ? COLORS.holiday : COLORS.disabled,
               whiteSpace: 'nowrap',
             }}
@@ -88,7 +88,7 @@ export default function Calendar({ value, onChange, today, maxDate }) {
   const weeks = buildWeeks(view.year, view.month);
 
   return (
-    <Box sx={{ maxWidth: 854, mx: 'auto' }}>
+    <Box sx={{ maxWidth: { xs: 560, tablet: 690, web: 854 }, mx: 'auto' }}>
       {/* 연.월 + 이전/다음 달 */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: { xs: 1, md: 4 } }}>
         <IconButton aria-label="이전 달" disabled={!canPrev} onClick={() => move(-1)}>
@@ -97,7 +97,7 @@ export default function Calendar({ value, onChange, today, maxDate }) {
         <Typography
           component="p"
           aria-live="polite"
-          sx={{ fontFamily: FONT_EN, fontWeight: 500, fontSize: { xs: 36, md: 50 }, lineHeight: '59px', color: COLORS.body, minWidth: 185, textAlign: 'center' }}
+          sx={{ fontFamily: FONT_EN, fontWeight: 500, fontSize: { xs: 32, tablet: 40, web: 50 }, lineHeight: '59px', color: COLORS.body, minWidth: 185, textAlign: 'center' }}
         >
           {formatMonth(view.year, view.month)}
         </Typography>
@@ -109,11 +109,11 @@ export default function Calendar({ value, onChange, today, maxDate }) {
       <Box
         role="grid"
         sx={{
-          mt: { xs: '40px', md: '79px' },
+          mt: { xs: '32px', tablet: '56px', web: '79px' },
           display: 'grid',
           gridTemplateColumns: 'repeat(7, 37px)',
           justifyContent: 'space-between',
-          px: { xs: '8px', md: 0 },
+          px: { xs: '4px', tablet: 0 },
         }}
       >
         {WEEKDAYS.map((day) => (
@@ -124,10 +124,10 @@ export default function Calendar({ value, onChange, today, maxDate }) {
               textAlign: 'center',
               fontFamily: FONT_KO,
               fontWeight: 500,
-              fontSize: { xs: 17, md: 24 },
+              fontSize: { xs: 17, tablet: 20, web: 24 },
               lineHeight: '35px',
               color: COLORS.body,
-              mb: { xs: '24px', md: '75px' },
+              mb: { xs: '24px', tablet: '56px', web: '75px' },
             }}
           >
             {day}

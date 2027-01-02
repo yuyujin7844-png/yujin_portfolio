@@ -15,7 +15,7 @@ export default function SummaryStep({ form, total }) {
       <Box
         component="dl"
         sx={{
-          mt: { xs: '40px', md: '100px' },
+          mt: { xs: '40px', tablet: '60px', web: '100px' },
           mb: 0,
           px: { xs: '20px', md: '50px' },
           py: '20px',
@@ -36,12 +36,12 @@ export default function SummaryStep({ form, total }) {
               '& + &': { borderTop: `1px solid ${COLORS.divider}` },
             }}
           >
-            <Typography component="dt" sx={{ fontFamily: FONT_KO, fontWeight: 700, fontSize: 20, color: COLORS.sky }}>
+            <Typography component="dt" sx={{ fontFamily: FONT_KO, fontWeight: 700, fontSize: { xs: 18, web: 20 }, color: COLORS.sky }}>
               {line.label}
             </Typography>
             <Typography
               component="dd"
-              sx={{ m: 0, gridRow: { xs: 2, md: 'auto' }, fontFamily: FONT_KO, fontSize: 18, color: COLORS.body }}
+              sx={{ m: 0, gridRow: { xs: 2, md: 'auto' }, fontFamily: FONT_KO, fontSize: { xs: 16, web: 18 }, color: COLORS.body }}
             >
               {line.detail}
             </Typography>

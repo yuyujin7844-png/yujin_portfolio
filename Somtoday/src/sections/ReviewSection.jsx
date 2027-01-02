@@ -1,42 +1,55 @@
 import { Box, Link, Typography } from '@mui/material';
-import { COLORS, FONT_EN, FONT_KO } from '../theme.js';
+import { COLORS, FONT_EN, FONT_KO, MAIN_CONTAINER_SX } from '../theme.js';
 import { REVIEWS } from '../data/reviews.js';
 import { asset } from '../utils/asset.js';
-import useDragScroll from '../hooks/useDragScroll.js';
+import useAutoScroll from '../hooks/useAutoScroll.js';
+import AutoScrollRow from '../components/ui/AutoScrollRow.jsx';
 import Container from '../components/ui/Container.jsx';
 import ReviewCard from '../components/ui/ReviewCard.jsx';
 
 export default function ReviewSection() {
-  const scrollRef = useDragScroll();
-
-  // 더보기: 카드 목록을 한 화면만큼 오른쪽으로 넘기고, 끝이면 처음으로
-  const handleMore = (e) => {
-    e.preventDefault();
-    const el = scrollRef.current;
-    if (!el) return;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-    el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + el.clientWidth, behavior: 'smooth' });
-  };
+  const { ref, scrollNext } = useAutoScroll({ count: REVIEWS.length });
 
   return (
     <Box
       component="section"
       id="review"
-      sx={{ bgcolor: COLORS.sky, pt: { xs: '80px', md: '142px' }, pb: { xs: '80px', md: '264px' } }}
+      sx={{
+        scrollMarginTop: { xs: '56px', tablet: 0 },
+        bgcolor: COLORS.sky,
+        pt: { xs: '37px', tablet: '80px', laptop: '95px', web: '142px' },
+        pb: { xs: '82px', tablet: '140px', laptop: '172px', web: '264px' },
+      }}
     >
-      <Container>
+      <Container sx={MAIN_CONTAINER_SX}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <Typography
             component="h2"
-            sx={{ ml: '-2px', fontFamily: FONT_EN, fontWeight: 500, fontSize: 36, lineHeight: '42px', color: '#FFFFFA' }}
+            sx={{
+              ml: { xs: 0, web: '-2px' },
+              fontFamily: FONT_EN,
+              fontWeight: 500,
+              fontSize: { xs: 20, tablet: 28, laptop: 30, web: 36 },
+              lineHeight: { xs: '23px', tablet: '34px', web: '42px' },
+              color: '#FFFFFA',
+            }}
           >
             Review
           </Typography>
+          {/* 모바일 시안에는 없는 버튼 */}
           <Link
-            href="#review"
-            onClick={handleMore}
+            component="button"
+            type="button"
+            onClick={scrollNext}
             underline="hover"
-            sx={{ mr: '-2px', fontFamily: FONT_KO, fontWeight: 700, fontSize: 16, lineHeight: '23px', color: COLORS.bg }}
+            sx={{
+              display: { xs: 'none', tablet: 'block' },
+              fontFamily: FONT_KO,
+              fontWeight: 700,
+              fontSize: 16,
+              lineHeight: '23px',
+              color: COLORS.bg,
+            }}
           >
             더보기
           </Link>
@@ -46,27 +59,27 @@ export default function ReviewSection() {
           component="img"
           src={asset('ic/line-review.svg')}
           alt=""
-          width={1440}
-          height={1}
-          sx={{ mt: '14px', width: '100%', maxWidth: 1440 }}
+          sx={{
+            height: '1px',
+            mt: { xs: '4px', tablet: '12px', web: '14px' },
+            mx: { xs: '-19px', tablet: 0 },
+            width: { xs: 'calc(100% + 38px)', tablet: '100%' },
+            maxWidth: 'none',
+          }}
         />
 
-        <Box
-          ref={scrollRef}
+        <AutoScrollRow
+          scrollRef={ref}
+          items={REVIEWS}
+          copies={3}
+          label="리뷰 카드 목록"
+          renderItem={(r) => <ReviewCard review={r} />}
           sx={{
-            display: 'flex',
-            gap: '10px',
-            mt: '54px',
-            overflowX: 'auto',
-            cursor: 'grab',
-            scrollbarWidth: 'none',
-            '&::-webkit-scrollbar': { display: 'none' },
+            gap: { xs: '5.94px', tablet: '8px', web: '10px' },
+            mt: { xs: '36px', tablet: '36px', laptop: '40px', web: '54px' },
+            mr: { xs: '-19px', tablet: 0 },
           }}
-        >
-          {REVIEWS.map((r) => (
-            <ReviewCard key={r.author} review={r} />
-          ))}
-        </Box>
+        />
       </Container>
     </Box>
   );

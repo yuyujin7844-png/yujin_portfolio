@@ -12,13 +12,13 @@ export default function TotalPrice({ total, sx }) {
         <Box sx={{ position: 'relative', pt: '39px' }}>
           {/* 라벨은 금액 왼쪽 끝에 맞춰 위에 배치 (시안 기준) */}
           <Typography
-            sx={{ position: 'absolute', top: 0, right: '100%', fontFamily: FONT_KO, fontSize: 20, lineHeight: '29px', color: COLORS.body, whiteSpace: 'nowrap' }}
+            sx={{ position: 'absolute', top: 0, right: '100%', fontFamily: FONT_KO, fontSize: { xs: 16, web: 20 }, lineHeight: '29px', color: COLORS.body, whiteSpace: 'nowrap' }}
           >
             총 금액
           </Typography>
           <Typography
             aria-live="polite"
-            sx={{ fontFamily: FONT_KO, fontSize: { xs: 32, md: 40 }, lineHeight: '58px', color: COLORS.ink, whiteSpace: 'nowrap' }}
+            sx={{ fontFamily: FONT_KO, fontSize: { xs: 28, tablet: 34, web: 40 }, lineHeight: '58px', color: COLORS.ink, whiteSpace: 'nowrap' }}
           >
             {won(total)}
           </Typography>

@@ -17,17 +17,22 @@ const pct = (v, base) => `${(v / base) * 100}%`;
 const FIRST_CLIP = 'polygon(0 0, 83.08% 0, 100% 50%, 83.08% 100%, 0 100%)';
 const NOTCH_CLIP = 'polygon(0 0, 82.98% 0, 100% 50%, 82.98% 100%, 0 100%, 17.02% 50%)';
 
+// 모바일 시안의 글자(6·8px)는 읽기 어려워 12px로 키움
+// → 좁은 화면에서는 화살표 안에 'Step 1', 바로 아래에 단계 이름을 둔다
+const ARROW_HEIGHT = { xs: 30, sm: 50, tablet: 73, web: 91 };
+
 export default function StepIndicator({ current }) {
   return (
     <Box
       component="ol"
       aria-label="예약 진행 단계"
-      sx={{ position: 'relative', height: { xs: 64, md: 91 }, m: 0, p: 0, listStyle: 'none' }}
+      sx={{ position: 'relative', height: ARROW_HEIGHT, mb: { xs: '72px', sm: 0 }, mt: 0, mx: 0, p: 0, listStyle: 'none' }}
     >
       {STEPS.map((name, i) => {
         const { x, w } = SHAPES[i];
         const state = i === current ? 'current' : i < current ? 'done' : 'todo';
         const isFirst = i === 0;
+        const nameLeft = isFirst ? '46.9%' : '54.5%';
         const light = state !== 'todo';
         // 1단계 '현재' / 2~5단계 '예정' 은 피그마 SVG 그대로 사용
         const useAsset = (isFirst && state === 'current') || (!isFirst && state === 'todo');
@@ -61,12 +66,13 @@ export default function StepIndicator({ current }) {
             <Typography
               sx={{
                 position: 'absolute',
-                top: { xs: 8, md: 13 },
-                left: isFirst ? '5.9%' : '16.5%',
+                top: { xs: 0, sm: 6, tablet: '14%' },
+                left: { xs: nameLeft, sm: isFirst ? '5.9%' : '16.5%' },
+                transform: { xs: 'translateX(-50%)', sm: 'none' },
                 fontFamily: FONT_EN,
                 fontWeight: light ? 500 : 400,
-                fontSize: { xs: 11, md: 16 },
-                lineHeight: 'normal',
+                fontSize: { xs: 12, tablet: 13, web: 16 },
+                lineHeight: { xs: `${ARROW_HEIGHT.xs}px`, sm: 'normal' },
                 color: light ? COLORS.bg : COLORS.text,
                 whiteSpace: 'nowrap',
               }}
@@ -76,16 +82,18 @@ export default function StepIndicator({ current }) {
             <Typography
               sx={{
                 position: 'absolute',
-                top: { xs: 30, md: 31 },
-                left: isFirst ? '46.9%' : '54.5%',
+                top: { xs: ARROW_HEIGHT.xs + 6, sm: 23, tablet: '34%' },
+                left: nameLeft,
                 transform: 'translateX(-50%)',
-                display: { xs: state === 'current' ? 'block' : 'none', md: 'block' },
+                width: 'max-content',
+                maxWidth: { xs: 60, sm: 'none' },
+                textAlign: 'center',
                 fontFamily: FONT_KO,
-                fontWeight: 500,
-                fontSize: { xs: 12, md: 16, lg: 20 },
-                lineHeight: '29px',
-                color: light ? COLORS.bg : COLORS.text,
-                whiteSpace: 'nowrap',
+                fontWeight: { xs: state === 'current' ? 700 : 400, sm: 500 },
+                fontSize: { xs: 12, sm: 'clamp(12px, 2vw, 16px)', tablet: 14, laptop: 16, web: 20 },
+                letterSpacing: { xs: '-0.02em', sm: 'normal' },
+                lineHeight: { xs: '17px', sm: 1.45 },
+                color: { xs: state === 'current' ? COLORS.deep : COLORS.text, sm: light ? COLORS.bg : COLORS.text },
               }}
             >
               {name}

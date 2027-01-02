@@ -17,7 +17,7 @@ function TimeSlot({ time, booked, selected, onSelect }) {
       sx={{
         height: 56,
         borderRadius: '4px',
-        border: `1px solid ${selected ? COLORS.sky : COLORS.cardLine}`,
+        border: `1px solid ${selected ? COLORS.sky : COLORS.unselected}`,
         bgcolor: selected ? COLORS.sky : booked ? COLORS.stepperBtn : COLORS.bg,
         color: selected ? COLORS.bg : booked ? COLORS.disabled : COLORS.body,
         fontFamily: FONT_EN,
@@ -46,7 +46,7 @@ export default function DateTimeStep({ form, onChange, today, maxDate, showError
     <Box>
       <SectionHeading>날짜 ·시간 선택</SectionHeading>
 
-      <Box sx={{ mt: { xs: '40px', md: '100px' } }}>
+      <Box sx={{ mt: { xs: '40px', tablet: '60px', web: '100px' } }}>
         <Calendar value={form.date} onChange={handleDate} today={today} maxDate={maxDate} />
       </Box>
 

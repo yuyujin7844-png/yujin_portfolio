@@ -85,7 +85,7 @@ function QtyField({ label, unitText, unit, value, onChange, top }) {
 const rowLabelSx = { position: 'absolute', left: 29, fontFamily: FONT_KO, fontWeight: 500, fontSize: 18, lineHeight: '26px', color: COLORS.body };
 
 export default function OptionStep({ form, onChange, total }) {
-  const { concept, extraConcept, qty } = form;
+  const { concepts, extraConcept, qty } = form;
   const setQty = (key) => (value) => onChange({ qty: { ...qty, [key]: value } });
   const extra = findConcept(extraConcept);
 
@@ -95,12 +95,11 @@ export default function OptionStep({ form, onChange, total }) {
 
       <Box
         sx={{
-          mt: { xs: '40px', md: '100px' },
+          mt: { xs: '40px', tablet: '60px', web: '100px' },
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' },
           columnGap: '19px',
-          rowGap: '43px',
-          '& > *': { minWidth: { sm: 360 } },
+          rowGap: { xs: '16px', tablet: '24px', web: '43px' },
         }}
       >
         {/* 컨셉 추가 */}
@@ -130,27 +129,40 @@ export default function OptionStep({ form, onChange, total }) {
             <MenuItem value="" sx={{ fontFamily: FONT_KO }}>
               추가하지 않음
             </MenuItem>
-            {RESERVATION_CONCEPTS.filter((c) => c.no !== concept).map((c) => (
+            {RESERVATION_CONCEPTS.filter((c) => !concepts.includes(c.no)).map((c) => (
               <MenuItem key={c.no} value={c.no} sx={{ fontFamily: FONT_KO }}>
                 {conceptLabel(c)}
               </MenuItem>
             ))}
           </Select>
-          <Typography sx={{ ...rowLabelSx, left: 38, top: 293, fontWeight: 400 }}>추가 컨셉</Typography>
-          <Typography sx={{ ...rowLabelSx, left: 128, top: 293, fontWeight: 400 }}>
-            {extra ? conceptLabel(extra) : '없음'}
-          </Typography>
-          <Typography
-            sx={{ position: 'absolute', right: 19, top: 290, fontFamily: FONT_KO, fontWeight: 500, fontSize: 22, lineHeight: '32px', color: COLORS.body }}
+          <Box
+            sx={{
+              position: 'absolute',
+              left: { xs: 29, web: 38 },
+              right: 19,
+              top: 290,
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: { xs: '12px', web: '22px' },
+              fontFamily: FONT_KO,
+              fontSize: { xs: 15, web: 18 },
+              lineHeight: '32px',
+              color: COLORS.body,
+              whiteSpace: 'nowrap',
+            }}
           >
-            {won(extra ? EXTRA_CONCEPT_PRICE : 0)}
-          </Typography>
+            <span>추가 컨셉</span>
+            <span>{extra ? conceptLabel(extra) : '없음'}</span>
+            <Box component="span" sx={{ ml: 'auto', fontWeight: 500, fontSize: { xs: 20, web: 22 } }}>
+              {won(extra ? EXTRA_CONCEPT_PRICE : 0)}
+            </Box>
+          </Box>
         </OptionCard>
 
         {/* 인원 추가 */}
         <OptionCard title="인원 추가">
           <Typography
-            sx={{ position: 'absolute', left: 22, top: 48, fontFamily: FONT_KO, fontWeight: 500, fontSize: { xs: 14, sm: 16 }, lineHeight: '23px', color: COLORS.body }}
+            sx={{ position: 'absolute', left: 22, top: 48, fontFamily: FONT_KO, fontWeight: 500, fontSize: { xs: 14, web: 16 }, lineHeight: '23px', color: COLORS.body }}
           >
             ※ 2인 초과 시, 1인당 10,000원 추가 요금 발생
             <br />※ 반려동물 동반촬영 시 한 마리당 15,000원
@@ -177,7 +189,7 @@ export default function OptionStep({ form, onChange, total }) {
         </OptionCard>
       </Box>
 
-      <TotalPrice total={total} sx={{ mt: { xs: '80px', md: '241px' } }} />
+      <TotalPrice total={total} sx={{ mt: { xs: '60px', tablet: '120px', web: '241px' } }} />
     </Box>
   );
 }

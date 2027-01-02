@@ -3,7 +3,7 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlin
 import { COLORS, FONT_EN, FONT_KO } from '../../theme.js';
 import { formatDateKey } from '../../utils/calendar.js';
 import { won } from '../../utils/format.js';
-import { findConcept, getPriceLines } from '../../utils/price.js';
+import { conceptTitles, getPriceLines } from '../../utils/price.js';
 import SectionHeading from './SectionHeading.jsx';
 
 // 예약 완료 — 시안이 없어 같은 톤으로 확인 카드를 구성
@@ -15,7 +15,7 @@ export default function CompleteStep({ form, total, reservationNo }) {
 
   const rows = [
     ['예약번호', reservationNo],
-    ['컨셉', findConcept(form.concept)?.title],
+    ['컨셉', conceptTitles(form.concepts)],
     ['추가 옵션', options || '없음'],
     ['촬영 일시', `${formatDateKey(form.date)} ${form.time}`],
     ['예약자', `${form.name} · ${form.phone}`],
@@ -26,7 +26,7 @@ export default function CompleteStep({ form, total, reservationNo }) {
   return (
     <Box>
       <SectionHeading>예약 완료</SectionHeading>
-      <Box sx={{ mt: { xs: '40px', md: '100px' }, textAlign: 'center' }}>
+      <Box sx={{ mt: { xs: '40px', tablet: '60px', web: '100px' }, textAlign: 'center' }}>
         <CheckCircleOutlineIcon sx={{ fontSize: 80, color: COLORS.sky }} />
         <Typography sx={{ mt: 2, fontFamily: FONT_KO, fontWeight: 500, fontSize: { xs: 26, md: 36 }, color: COLORS.ink }}>
           예약이 완료되었습니다

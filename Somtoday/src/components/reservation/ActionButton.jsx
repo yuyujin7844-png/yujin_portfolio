@@ -10,11 +10,11 @@ export default function ActionButton({ children, variant = 'contained', sx, ...p
       variant={variant}
       {...props}
       sx={{
-        width: { xs: '100%', sm: 370 },
-        height: 70,
+        width: { xs: '100%', sm: 300, web: 370 },
+        height: { xs: 52, tablet: 56, web: 70 },
         borderRadius: '4px',
         fontFamily: FONT_EN,
-        fontSize: 20,
+        fontSize: { xs: 16, tablet: 17, web: 20 },
         fontWeight: 400,
         lineHeight: 'normal',
         whiteSpace: 'pre',

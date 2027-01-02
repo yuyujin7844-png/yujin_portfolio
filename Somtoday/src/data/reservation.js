@@ -8,6 +8,7 @@ export const RESERVATION_CONCEPTS = [
     title: '장난감 마을',
     image: 'img/res-toy.webp',
     img: { left: -13, top: -63, width: 477, height: 356 },
+    imgMobile: { left: -17.38, top: -65.74, width: 348.96 }, // 320×150 기준, 이 카드만 다른 비율
   },
   {
     no: '02',
@@ -42,9 +43,17 @@ export const RESERVATION_CONCEPTS = [
 ];
 
 // ── Step 2 옵션 / 가격 ─────────────────────────────────────
-// 시안에 없는 값: 기본 촬영비, 인화 단가 → 임의 지정 (필요 시 여기서만 수정)
-export const BASE_PRICE = 100000; // 기본 촬영 (컨셉 1개)
-export const EXTRA_CONCEPT_PRICE = 50000; // 컨셉 추가
+// 시안에 없는 값: 인화 단가 → 임의 지정 (필요 시 여기서만 수정)
+export const CONCEPT_PRICE = 60000; // 컨셉 촬영 1개 (Step 1에서 여러 개 선택 가능)
+export const EXTRA_CONCEPT_PRICE = CONCEPT_PRICE; // Step 2 '컨셉 추가' — Step 1과 같은 가격
+
+// 컨셉 1개에 포함된 구성
+export const CONCEPT_INCLUDES = [
+  ['촬영', '1시간'],
+  ['의상', '1벌 (개인 의상착용 가능)'],
+  ['기본', '2인'],
+  ['원본 전체 · 보정 사진', '10장'],
+];
 
 // 수량 선택 옵션 (key는 예약 상태의 qty 객체 키)
 export const QTY_OPTIONS = {
